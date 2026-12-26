@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { addEntry } from "../scripts/changelog.mjs";
 import { addVersion, parseHelp } from "../scripts/lib/cli.mjs";
 import { claudeModels, claudeSettings, mergeModels, openaiModels } from "../scripts/lib/pages.mjs";
 import { addSettings, keysOf } from "../scripts/lib/settings.mjs";
@@ -61,4 +62,11 @@ test("a page that changed format never deletes facts", () => {
   assert.equal(Object.keys(facts.models).length, 2);
   assert.equal(result.warnings.length, 1);
   assert.deepEqual(mergeModels(facts, { m1: { date: "2030-02-01" }, m2: { date: "2030-01-01" } }, { where: "W", source: "https://x" }).changes, ["model m1: 2030-01-01 -> 2030-02-01 (W)"]);
+});
+
+test("changelog: the newest entry comes first, and odd lines are dropped", () => {
+  const old = "# Changelog\n\n## 0.2.1 - 2026-12-27\n\n- x\n";
+  const out = addEntry(old, "0.2.2", "2027-01-02", "Tested releases: a\n\n## Changes\n\n- removed: codex exec --x (0.181.0)\n- <img src=x>\n\n## Please check\n\n- secret note\n");
+  assert.equal(out, "# Changelog\n\n## 0.2.2 - 2027-01-02\n\nFacts update / 事実データの更新\n\n- removed: codex exec --x (0.181.0)\n\n## 0.2.1 - 2026-12-27\n\n- x\n");
+  assert.match(addEntry(old, "0.2.2", "2027-01-02", "## Changes\n\n- none\n"), /Nothing has changed/);
 });
