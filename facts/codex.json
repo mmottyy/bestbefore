@@ -1,0 +1,4353 @@
+{
+ "tool": "codex",
+ "checkedAt": "2026-12-26",
+ "versions": [
+  "0.42.0",
+  "0.53.0",
+  "0.63.0",
+  "0.77.0",
+  "0.93.0",
+  "0.106.0",
+  "0.118.0",
+  "0.119.0",
+  "0.120.0",
+  "0.121.0",
+  "0.122.0",
+  "0.123.0",
+  "0.124.0",
+  "0.125.0",
+  "0.128.0",
+  "0.135.0",
+  "0.142.4",
+  "0.146.0",
+  "0.147.0",
+  "0.148.0",
+  "0.149.0",
+  "0.150.0",
+  "0.151.0",
+  "0.159.3",
+  "0.166.0",
+  "0.172.0",
+  "0.173.0",
+  "0.174.0",
+  "0.175.0",
+  "0.176.0",
+  "0.177.0",
+  "0.178.0",
+  "0.179.0",
+  "0.180.0"
+ ],
+ "commands": {
+  "": {
+   "first": "0.42.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "agents": {
+   "first": "0.149.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "app-server": {
+   "first": "0.53.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "app-server daemon": {
+   "first": "0.135.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "app-server generate-json-schema": {
+   "first": "0.63.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "app-server generate-ts": {
+   "first": "0.63.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "app-server proxy": {
+   "first": "0.125.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "apply": {
+   "first": "0.42.0",
+   "last": "0.174.0",
+   "status": "removed",
+   "removedIn": "0.175.0"
+  },
+  "archive": {
+   "first": "0.142.4",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "cloud": {
+   "first": "0.53.0",
+   "last": "0.174.0",
+   "status": "removed",
+   "removedIn": "0.175.0"
+  },
+  "cloud apply": {
+   "first": "0.77.0",
+   "last": "0.174.0",
+   "status": "removed",
+   "removedIn": "0.175.0"
+  },
+  "cloud diff": {
+   "first": "0.77.0",
+   "last": "0.174.0",
+   "status": "removed",
+   "removedIn": "0.175.0"
+  },
+  "cloud exec": {
+   "first": "0.53.0",
+   "last": "0.174.0",
+   "status": "removed",
+   "removedIn": "0.175.0"
+  },
+  "cloud list": {
+   "first": "0.93.0",
+   "last": "0.174.0",
+   "status": "removed",
+   "removedIn": "0.175.0"
+  },
+  "cloud status": {
+   "first": "0.77.0",
+   "last": "0.174.0",
+   "status": "removed",
+   "removedIn": "0.175.0"
+  },
+  "completion": {
+   "first": "0.42.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "debug": {
+   "first": "0.42.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "debug app-server": {
+   "first": "0.106.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "debug landlock": {
+   "first": "0.42.0",
+   "last": "0.93.0",
+   "status": "removed",
+   "removedIn": "0.106.0"
+  },
+  "debug linux": {
+   "first": "0.53.0",
+   "last": "0.93.0",
+   "status": "removed",
+   "removedIn": "0.106.0"
+  },
+  "debug macos": {
+   "first": "0.53.0",
+   "last": "0.93.0",
+   "status": "removed",
+   "removedIn": "0.106.0"
+  },
+  "debug models": {
+   "first": "0.122.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "debug prompt-input": {
+   "first": "0.119.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "debug seatbelt": {
+   "first": "0.42.0",
+   "last": "0.93.0",
+   "status": "removed",
+   "removedIn": "0.106.0"
+  },
+  "debug windows": {
+   "first": "0.53.0",
+   "last": "0.93.0",
+   "status": "removed",
+   "removedIn": "0.106.0"
+  },
+  "delete": {
+   "first": "0.142.4",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "doctor": {
+   "first": "0.135.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "exec": {
+   "first": "0.42.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "exec fork": {
+   "first": "0.148.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "exec resume": {
+   "first": "0.42.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "exec review": {
+   "first": "0.77.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "exec-server": {
+   "first": "0.119.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "exec-server forward": {
+   "first": "0.149.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "features": {
+   "first": "0.53.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "features disable": {
+   "first": "0.93.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "features enable": {
+   "first": "0.93.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "features list": {
+   "first": "0.53.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "fork": {
+   "first": "0.93.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "login": {
+   "first": "0.42.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "login status": {
+   "first": "0.42.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "logout": {
+   "first": "0.42.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "marketplace": {
+   "first": "0.121.0",
+   "last": "0.121.0",
+   "status": "unknown"
+  },
+  "marketplace add": {
+   "first": "0.121.0",
+   "last": "0.121.0",
+   "status": "unknown"
+  },
+  "mcp": {
+   "first": "0.42.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "mcp add": {
+   "first": "0.42.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "mcp get": {
+   "first": "0.42.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "mcp list": {
+   "first": "0.42.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "mcp login": {
+   "first": "0.53.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "mcp logout": {
+   "first": "0.53.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "mcp remove": {
+   "first": "0.42.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "mcp serve": {
+   "first": "0.42.0",
+   "last": "0.42.0",
+   "status": "removed",
+   "removedIn": "0.53.0"
+  },
+  "mcp-server": {
+   "first": "0.53.0",
+   "last": "0.151.0",
+   "status": "unknown"
+  },
+  "migrate-nfs-db": {
+   "first": "0.166.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "migrate-rollouts": {
+   "first": "0.148.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "plugin": {
+   "first": "0.122.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "plugin add": {
+   "first": "0.135.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "plugin list": {
+   "first": "0.135.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "plugin marketplace": {
+   "first": "0.122.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "plugin remove": {
+   "first": "0.135.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "proto": {
+   "first": "0.42.0",
+   "last": "0.42.0",
+   "status": "unknown"
+  },
+  "queue": {
+   "first": "0.149.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "remote-control": {
+   "first": "0.135.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "remote-control pair": {
+   "first": "0.146.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "remote-control start": {
+   "first": "0.135.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "remote-control stop": {
+   "first": "0.135.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "resume": {
+   "first": "0.42.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "review": {
+   "first": "0.77.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "sandbox": {
+   "first": "0.53.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "sandbox landlock": {
+   "first": "0.53.0",
+   "last": "0.128.0",
+   "status": "unknown"
+  },
+  "sandbox linux": {
+   "first": "0.53.0",
+   "last": "0.128.0",
+   "status": "unknown"
+  },
+  "sandbox macos": {
+   "first": "0.53.0",
+   "last": "0.128.0",
+   "status": "unknown"
+  },
+  "sandbox seatbelt": {
+   "first": "0.53.0",
+   "last": "0.128.0",
+   "status": "unknown"
+  },
+  "sandbox uninstall": {
+   "first": "0.166.0",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "sandbox windows": {
+   "first": "0.53.0",
+   "last": "0.128.0",
+   "status": "unknown"
+  },
+  "unarchive": {
+   "first": "0.142.4",
+   "last": "0.180.0",
+   "status": "supported"
+  },
+  "update": {
+   "first": "0.128.0",
+   "last": "0.180.0",
+   "status": "supported"
+  }
+ },
+ "flags": {
+  "": {
+   "--add-dir": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--approve-for-me": {
+    "status": "supported",
+    "first": "0.147.0",
+    "last": "0.180.0"
+   },
+   "--ask-for-approval": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--cd": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--cloud": {
+    "status": "supported",
+    "first": "0.174.0",
+    "last": "0.180.0"
+   },
+   "--config": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--dangerously-bypass-approvals-and-sandbox": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--dangerously-bypass-hook-trust": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--env": {
+    "status": "supported",
+    "first": "0.174.0",
+    "last": "0.180.0"
+   },
+   "--full-auto": {
+    "status": "removed",
+    "first": "0.42.0",
+    "last": "0.125.0",
+    "removedIn": "0.128.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--image": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--local-provider": {
+    "status": "supported",
+    "first": "0.63.0",
+    "last": "0.180.0"
+   },
+   "--model": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--no-alt-screen": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--no-daemon": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   },
+   "--oss": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--profile": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--remote": {
+    "status": "supported",
+    "first": "0.118.0",
+    "last": "0.180.0"
+   },
+   "--remote-auth-token-env": {
+    "status": "supported",
+    "first": "0.118.0",
+    "last": "0.180.0"
+   },
+   "--sandbox": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--search": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--strict-config": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--version": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--worktree": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   }
+  },
+  "agents": {
+   "--cd": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--cloud": {
+    "status": "supported",
+    "first": "0.174.0",
+    "last": "0.180.0"
+   },
+   "--config": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--env": {
+    "status": "supported",
+    "first": "0.174.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--no-alt-screen": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--no-daemon": {
+    "status": "supported",
+    "first": "0.172.0",
+    "last": "0.180.0"
+   },
+   "--remote": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--remote-auth-token-env": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   }
+  },
+  "app-server": {
+   "--analytics-default-enabled": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--cloud-skills-snapshot": {
+    "status": "supported",
+    "first": "0.166.0",
+    "last": "0.180.0"
+   },
+   "--code-mode-host": {
+    "status": "supported",
+    "first": "0.146.0",
+    "last": "0.180.0"
+   },
+   "--config": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--forced-login-method": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--listen": {
+    "status": "supported",
+    "first": "0.106.0",
+    "last": "0.180.0"
+   },
+   "--log-dir": {
+    "status": "supported",
+    "first": "0.179.0",
+    "last": "0.180.0"
+   },
+   "--print-startup-config": {
+    "status": "supported",
+    "first": "0.166.0",
+    "last": "0.180.0"
+   },
+   "--startup-client-info": {
+    "status": "supported",
+    "first": "0.166.0",
+    "last": "0.180.0"
+   },
+   "--startup-oauth": {
+    "status": "supported",
+    "first": "0.174.0",
+    "last": "0.180.0"
+   },
+   "--startup-sign-out": {
+    "status": "supported",
+    "first": "0.166.0",
+    "last": "0.180.0"
+   },
+   "--stdio": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--strict-config": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--ws-audience": {
+    "status": "supported",
+    "first": "0.118.0",
+    "last": "0.180.0"
+   },
+   "--ws-auth": {
+    "status": "supported",
+    "first": "0.118.0",
+    "last": "0.180.0"
+   },
+   "--ws-issuer": {
+    "status": "supported",
+    "first": "0.118.0",
+    "last": "0.180.0"
+   },
+   "--ws-max-clock-skew-seconds": {
+    "status": "supported",
+    "first": "0.118.0",
+    "last": "0.180.0"
+   },
+   "--ws-shared-secret-file": {
+    "status": "supported",
+    "first": "0.118.0",
+    "last": "0.180.0"
+   },
+   "--ws-token-file": {
+    "status": "supported",
+    "first": "0.118.0",
+    "last": "0.180.0"
+   },
+   "--ws-token-sha256": {
+    "status": "supported",
+    "first": "0.121.0",
+    "last": "0.180.0"
+   }
+  },
+  "app-server daemon": {
+   "--config": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   }
+  },
+  "app-server generate-json-schema": {
+   "--config": {
+    "status": "supported",
+    "first": "0.63.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.63.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.63.0",
+    "last": "0.180.0"
+   },
+   "--experimental": {
+    "status": "supported",
+    "first": "0.106.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.63.0",
+    "last": "0.180.0"
+   },
+   "--out": {
+    "status": "supported",
+    "first": "0.63.0",
+    "last": "0.180.0"
+   }
+  },
+  "app-server generate-ts": {
+   "--config": {
+    "status": "supported",
+    "first": "0.63.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.63.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.63.0",
+    "last": "0.180.0"
+   },
+   "--experimental": {
+    "status": "supported",
+    "first": "0.106.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.63.0",
+    "last": "0.180.0"
+   },
+   "--out": {
+    "status": "supported",
+    "first": "0.63.0",
+    "last": "0.180.0"
+   },
+   "--prettier": {
+    "status": "supported",
+    "first": "0.63.0",
+    "last": "0.180.0"
+   }
+  },
+  "app-server proxy": {
+   "--config": {
+    "status": "supported",
+    "first": "0.125.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.125.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.125.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.125.0",
+    "last": "0.180.0"
+   },
+   "--sock": {
+    "status": "supported",
+    "first": "0.125.0",
+    "last": "0.180.0"
+   }
+  },
+  "apply": {
+   "--config": {
+    "status": "command-gone",
+    "first": "0.42.0",
+    "last": "0.174.0"
+   },
+   "--disable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.174.0"
+   },
+   "--enable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.174.0"
+   },
+   "--help": {
+    "status": "command-gone",
+    "first": "0.42.0",
+    "last": "0.174.0"
+   }
+  },
+  "archive": {
+   "--add-dir": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--approve-for-me": {
+    "status": "supported",
+    "first": "0.147.0",
+    "last": "0.180.0"
+   },
+   "--cd": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--config": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--dangerously-bypass-approvals-and-sandbox": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--dangerously-bypass-hook-trust": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--image": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--local-provider": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--model": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--oss": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--profile": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--remote": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--remote-auth-token-env": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--sandbox": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--strict-config": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--worktree": {
+    "status": "hidden",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   }
+  },
+  "cloud": {
+   "--config": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.174.0"
+   },
+   "--disable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.174.0"
+   },
+   "--enable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.174.0"
+   },
+   "--help": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.174.0"
+   },
+   "--version": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.174.0"
+   }
+  },
+  "cloud apply": {
+   "--attempt": {
+    "status": "command-gone",
+    "first": "0.77.0",
+    "last": "0.174.0"
+   },
+   "--config": {
+    "status": "command-gone",
+    "first": "0.77.0",
+    "last": "0.174.0"
+   },
+   "--disable": {
+    "status": "command-gone",
+    "first": "0.77.0",
+    "last": "0.174.0"
+   },
+   "--enable": {
+    "status": "command-gone",
+    "first": "0.77.0",
+    "last": "0.174.0"
+   },
+   "--help": {
+    "status": "command-gone",
+    "first": "0.77.0",
+    "last": "0.174.0"
+   }
+  },
+  "cloud diff": {
+   "--attempt": {
+    "status": "command-gone",
+    "first": "0.77.0",
+    "last": "0.174.0"
+   },
+   "--config": {
+    "status": "command-gone",
+    "first": "0.77.0",
+    "last": "0.174.0"
+   },
+   "--disable": {
+    "status": "command-gone",
+    "first": "0.77.0",
+    "last": "0.174.0"
+   },
+   "--enable": {
+    "status": "command-gone",
+    "first": "0.77.0",
+    "last": "0.174.0"
+   },
+   "--help": {
+    "status": "command-gone",
+    "first": "0.77.0",
+    "last": "0.174.0"
+   }
+  },
+  "cloud exec": {
+   "--attempts": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.174.0"
+   },
+   "--branch": {
+    "status": "command-gone",
+    "first": "0.77.0",
+    "last": "0.174.0"
+   },
+   "--config": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.174.0"
+   },
+   "--disable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.174.0"
+   },
+   "--enable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.174.0"
+   },
+   "--env": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.174.0"
+   },
+   "--help": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.174.0"
+   }
+  },
+  "cloud list": {
+   "--config": {
+    "status": "command-gone",
+    "first": "0.93.0",
+    "last": "0.174.0"
+   },
+   "--cursor": {
+    "status": "command-gone",
+    "first": "0.93.0",
+    "last": "0.174.0"
+   },
+   "--disable": {
+    "status": "command-gone",
+    "first": "0.93.0",
+    "last": "0.174.0"
+   },
+   "--enable": {
+    "status": "command-gone",
+    "first": "0.93.0",
+    "last": "0.174.0"
+   },
+   "--env": {
+    "status": "command-gone",
+    "first": "0.93.0",
+    "last": "0.174.0"
+   },
+   "--help": {
+    "status": "command-gone",
+    "first": "0.93.0",
+    "last": "0.174.0"
+   },
+   "--json": {
+    "status": "command-gone",
+    "first": "0.93.0",
+    "last": "0.174.0"
+   },
+   "--limit": {
+    "status": "command-gone",
+    "first": "0.93.0",
+    "last": "0.174.0"
+   }
+  },
+  "cloud status": {
+   "--config": {
+    "status": "command-gone",
+    "first": "0.77.0",
+    "last": "0.174.0"
+   },
+   "--disable": {
+    "status": "command-gone",
+    "first": "0.77.0",
+    "last": "0.174.0"
+   },
+   "--enable": {
+    "status": "command-gone",
+    "first": "0.77.0",
+    "last": "0.174.0"
+   },
+   "--help": {
+    "status": "command-gone",
+    "first": "0.77.0",
+    "last": "0.174.0"
+   }
+  },
+  "completion": {
+   "--config": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   }
+  },
+  "debug": {
+   "--config": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   }
+  },
+  "debug app-server": {
+   "--config": {
+    "status": "supported",
+    "first": "0.106.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.106.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.106.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.106.0",
+    "last": "0.180.0"
+   }
+  },
+  "debug landlock": {
+   "--config": {
+    "status": "command-gone",
+    "first": "0.42.0",
+    "last": "0.93.0"
+   },
+   "--disable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.93.0"
+   },
+   "--enable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.93.0"
+   },
+   "--full-auto": {
+    "status": "command-gone",
+    "first": "0.42.0",
+    "last": "0.93.0"
+   },
+   "--help": {
+    "status": "command-gone",
+    "first": "0.42.0",
+    "last": "0.93.0"
+   }
+  },
+  "debug linux": {
+   "--config": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.93.0"
+   },
+   "--disable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.93.0"
+   },
+   "--enable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.93.0"
+   },
+   "--full-auto": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.93.0"
+   },
+   "--help": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.93.0"
+   }
+  },
+  "debug macos": {
+   "--config": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.93.0"
+   },
+   "--disable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.93.0"
+   },
+   "--enable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.93.0"
+   },
+   "--full-auto": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.93.0"
+   },
+   "--help": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.93.0"
+   },
+   "--log-denials": {
+    "status": "command-gone",
+    "first": "0.63.0",
+    "last": "0.93.0"
+   }
+  },
+  "debug models": {
+   "--bundled": {
+    "status": "supported",
+    "first": "0.122.0",
+    "last": "0.180.0"
+   },
+   "--config": {
+    "status": "supported",
+    "first": "0.122.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.122.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.122.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.122.0",
+    "last": "0.180.0"
+   }
+  },
+  "debug prompt-input": {
+   "--config": {
+    "status": "supported",
+    "first": "0.119.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.119.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.119.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.119.0",
+    "last": "0.180.0"
+   },
+   "--image": {
+    "status": "supported",
+    "first": "0.119.0",
+    "last": "0.180.0"
+   }
+  },
+  "debug seatbelt": {
+   "--config": {
+    "status": "command-gone",
+    "first": "0.42.0",
+    "last": "0.93.0"
+   },
+   "--disable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.93.0"
+   },
+   "--enable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.93.0"
+   },
+   "--full-auto": {
+    "status": "command-gone",
+    "first": "0.42.0",
+    "last": "0.93.0"
+   },
+   "--help": {
+    "status": "command-gone",
+    "first": "0.42.0",
+    "last": "0.93.0"
+   },
+   "--log-denials": {
+    "status": "command-gone",
+    "first": "0.63.0",
+    "last": "0.93.0"
+   }
+  },
+  "debug windows": {
+   "--config": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.93.0"
+   },
+   "--disable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.93.0"
+   },
+   "--enable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.93.0"
+   },
+   "--full-auto": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.93.0"
+   },
+   "--help": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.93.0"
+   }
+  },
+  "delete": {
+   "--add-dir": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--approve-for-me": {
+    "status": "supported",
+    "first": "0.147.0",
+    "last": "0.180.0"
+   },
+   "--cd": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--config": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--dangerously-bypass-approvals-and-sandbox": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--dangerously-bypass-hook-trust": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--force": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--image": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--local-provider": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--model": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--oss": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--profile": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--remote": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--remote-auth-token-env": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--sandbox": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--strict-config": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--worktree": {
+    "status": "hidden",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   }
+  },
+  "doctor": {
+   "--all": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--ascii": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--config": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--json": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--network-only": {
+    "status": "supported",
+    "first": "0.166.0",
+    "last": "0.180.0"
+   },
+   "--no-color": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--summary": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   }
+  },
+  "exec": {
+   "--add-dir": {
+    "status": "supported",
+    "first": "0.63.0",
+    "last": "0.180.0"
+   },
+   "--approvals-reviewer": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--approve-for-me": {
+    "status": "supported",
+    "first": "0.147.0",
+    "last": "0.180.0"
+   },
+   "--cd": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--cloud": {
+    "status": "supported",
+    "first": "0.175.0",
+    "last": "0.180.0"
+   },
+   "--color": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--config": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--cyber-access-program": {
+    "status": "supported",
+    "first": "0.166.0",
+    "last": "0.180.0"
+   },
+   "--dangerously-bypass-approvals-and-sandbox": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--dangerously-bypass-hook-trust": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--effort": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--env": {
+    "status": "supported",
+    "first": "0.175.0",
+    "last": "0.180.0"
+   },
+   "--ephemeral": {
+    "status": "supported",
+    "first": "0.106.0",
+    "last": "0.180.0"
+   },
+   "--experimental-json": {
+    "status": "hidden",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--full-auto": {
+    "status": "removed",
+    "first": "0.42.0",
+    "last": "0.146.0",
+    "removedIn": "0.147.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--ignore-rules": {
+    "status": "supported",
+    "first": "0.122.0",
+    "last": "0.180.0"
+   },
+   "--ignore-user-config": {
+    "status": "supported",
+    "first": "0.122.0",
+    "last": "0.180.0"
+   },
+   "--image": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--include-plan-tool": {
+    "status": "removed",
+    "first": "0.42.0",
+    "last": "0.42.0",
+    "removedIn": "0.53.0"
+   },
+   "--json": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--local-provider": {
+    "status": "supported",
+    "first": "0.63.0",
+    "last": "0.180.0"
+   },
+   "--model": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--no-read-memories": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--no-subagents": {
+    "status": "supported",
+    "first": "0.179.0",
+    "last": "0.180.0"
+   },
+   "--oss": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--output-last-message": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--output-schema": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--profile": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--progress-cursor": {
+    "status": "removed",
+    "first": "0.106.0",
+    "last": "0.106.0",
+    "removedIn": "0.118.0"
+   },
+   "--read-memories": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--reasoning-summary": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--remote": {
+    "status": "supported",
+    "first": "0.172.0",
+    "last": "0.180.0"
+   },
+   "--remote-auth-token-env": {
+    "status": "supported",
+    "first": "0.172.0",
+    "last": "0.180.0"
+   },
+   "--sandbox": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--service-tier": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--skip-git-repo-check": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--strict-config": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--subagents": {
+    "status": "supported",
+    "first": "0.179.0",
+    "last": "0.180.0"
+   },
+   "--thread-source": {
+    "status": "supported",
+    "first": "0.150.0",
+    "last": "0.180.0"
+   },
+   "--trust": {
+    "status": "supported",
+    "first": "0.172.0",
+    "last": "0.180.0"
+   },
+   "--verbosity": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--version": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--web-search": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--worktree": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   }
+  },
+  "exec fork": {
+   "--approvals-reviewer": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--cloud": {
+    "status": "supported",
+    "first": "0.175.0",
+    "last": "0.180.0"
+   },
+   "--config": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   },
+   "--cyber-access-program": {
+    "status": "supported",
+    "first": "0.166.0",
+    "last": "0.180.0"
+   },
+   "--dangerously-bypass-approvals-and-sandbox": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   },
+   "--dangerously-bypass-hook-trust": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   },
+   "--effort": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   },
+   "--env": {
+    "status": "supported",
+    "first": "0.175.0",
+    "last": "0.180.0"
+   },
+   "--ephemeral": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   },
+   "--ignore-rules": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   },
+   "--ignore-user-config": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   },
+   "--image": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   },
+   "--json": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   },
+   "--model": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   },
+   "--output-last-message": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   },
+   "--output-schema": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   },
+   "--reasoning-summary": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--remote": {
+    "status": "supported",
+    "first": "0.172.0",
+    "last": "0.180.0"
+   },
+   "--remote-auth-token-env": {
+    "status": "supported",
+    "first": "0.172.0",
+    "last": "0.180.0"
+   },
+   "--service-tier": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--skip-git-repo-check": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   },
+   "--strict-config": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   },
+   "--thread-source": {
+    "status": "supported",
+    "first": "0.150.0",
+    "last": "0.180.0"
+   },
+   "--trust": {
+    "status": "supported",
+    "first": "0.172.0",
+    "last": "0.180.0"
+   },
+   "--verbosity": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--web-search": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--worktree": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   }
+  },
+  "exec resume": {
+   "--all": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--approvals-reviewer": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--cloud": {
+    "status": "supported",
+    "first": "0.175.0",
+    "last": "0.180.0"
+   },
+   "--config": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--cyber-access-program": {
+    "status": "supported",
+    "first": "0.166.0",
+    "last": "0.180.0"
+   },
+   "--dangerously-bypass-approvals-and-sandbox": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--dangerously-bypass-hook-trust": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--effort": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--env": {
+    "status": "supported",
+    "first": "0.175.0",
+    "last": "0.180.0"
+   },
+   "--ephemeral": {
+    "status": "supported",
+    "first": "0.106.0",
+    "last": "0.180.0"
+   },
+   "--full-auto": {
+    "status": "removed",
+    "first": "0.93.0",
+    "last": "0.146.0",
+    "removedIn": "0.147.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--ignore-rules": {
+    "status": "supported",
+    "first": "0.122.0",
+    "last": "0.180.0"
+   },
+   "--ignore-user-config": {
+    "status": "supported",
+    "first": "0.122.0",
+    "last": "0.180.0"
+   },
+   "--image": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--json": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--last": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--model": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--output-last-message": {
+    "status": "supported",
+    "first": "0.106.0",
+    "last": "0.180.0"
+   },
+   "--output-schema": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--reasoning-summary": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--remote": {
+    "status": "supported",
+    "first": "0.172.0",
+    "last": "0.180.0"
+   },
+   "--remote-auth-token-env": {
+    "status": "supported",
+    "first": "0.172.0",
+    "last": "0.180.0"
+   },
+   "--skip-git-repo-check": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--strict-config": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--thread-source": {
+    "status": "supported",
+    "first": "0.150.0",
+    "last": "0.180.0"
+   },
+   "--trust": {
+    "status": "supported",
+    "first": "0.172.0",
+    "last": "0.180.0"
+   },
+   "--verbosity": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--web-search": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--worktree": {
+    "status": "hidden",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   }
+  },
+  "exec review": {
+   "--base": {
+    "status": "supported",
+    "first": "0.77.0",
+    "last": "0.180.0"
+   },
+   "--cloud": {
+    "status": "supported",
+    "first": "0.175.0",
+    "last": "0.180.0"
+   },
+   "--commit": {
+    "status": "supported",
+    "first": "0.77.0",
+    "last": "0.180.0"
+   },
+   "--config": {
+    "status": "supported",
+    "first": "0.77.0",
+    "last": "0.180.0"
+   },
+   "--cyber-access-program": {
+    "status": "supported",
+    "first": "0.166.0",
+    "last": "0.180.0"
+   },
+   "--dangerously-bypass-approvals-and-sandbox": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--dangerously-bypass-hook-trust": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.77.0",
+    "last": "0.180.0"
+   },
+   "--effort": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.77.0",
+    "last": "0.180.0"
+   },
+   "--env": {
+    "status": "supported",
+    "first": "0.175.0",
+    "last": "0.180.0"
+   },
+   "--ephemeral": {
+    "status": "supported",
+    "first": "0.106.0",
+    "last": "0.180.0"
+   },
+   "--full-auto": {
+    "status": "removed",
+    "first": "0.93.0",
+    "last": "0.146.0",
+    "removedIn": "0.147.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.77.0",
+    "last": "0.180.0"
+   },
+   "--ignore-rules": {
+    "status": "supported",
+    "first": "0.122.0",
+    "last": "0.180.0"
+   },
+   "--ignore-user-config": {
+    "status": "supported",
+    "first": "0.122.0",
+    "last": "0.180.0"
+   },
+   "--json": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--model": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--no-read-memories": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--output-last-message": {
+    "status": "supported",
+    "first": "0.106.0",
+    "last": "0.180.0"
+   },
+   "--output-schema": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--read-memories": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--reasoning-summary": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--remote": {
+    "status": "supported",
+    "first": "0.172.0",
+    "last": "0.180.0"
+   },
+   "--remote-auth-token-env": {
+    "status": "supported",
+    "first": "0.172.0",
+    "last": "0.180.0"
+   },
+   "--service-tier": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--skip-git-repo-check": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--strict-config": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--thread-source": {
+    "status": "supported",
+    "first": "0.150.0",
+    "last": "0.180.0"
+   },
+   "--title": {
+    "status": "supported",
+    "first": "0.77.0",
+    "last": "0.180.0"
+   },
+   "--trust": {
+    "status": "supported",
+    "first": "0.172.0",
+    "last": "0.180.0"
+   },
+   "--uncommitted": {
+    "status": "supported",
+    "first": "0.77.0",
+    "last": "0.180.0"
+   },
+   "--verbosity": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--worktree": {
+    "status": "hidden",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   }
+  },
+  "exec-server": {
+   "--aws-profile": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   },
+   "--aws-region": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   },
+   "--aws-service": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   },
+   "--aws-sigv4": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   },
+   "--chatgpt-account-id": {
+    "status": "supported",
+    "first": "0.172.0",
+    "last": "0.180.0"
+   },
+   "--chatgpt-token-stdin": {
+    "status": "supported",
+    "first": "0.172.0",
+    "last": "0.180.0"
+   },
+   "--concurrent-requests": {
+    "status": "supported",
+    "first": "0.147.0",
+    "last": "0.180.0"
+   },
+   "--config": {
+    "status": "supported",
+    "first": "0.119.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.119.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.119.0",
+    "last": "0.180.0"
+   },
+   "--environment-id": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--executor-credential-stdin": {
+    "status": "supported",
+    "first": "0.166.0",
+    "last": "0.180.0"
+   },
+   "--exit-on-stdin-close": {
+    "status": "supported",
+    "first": "0.147.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.119.0",
+    "last": "0.180.0"
+   },
+   "--linux-sandbox-pid-namespace": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   },
+   "--linux-sandbox-transparent-tcp": {
+    "status": "supported",
+    "first": "0.172.0",
+    "last": "0.180.0"
+   },
+   "--listen": {
+    "status": "supported",
+    "first": "0.119.0",
+    "last": "0.180.0"
+   },
+   "--name": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--proxy-private-ips-via-upstream": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   },
+   "--registration-bearer-stdin": {
+    "status": "supported",
+    "first": "0.172.0",
+    "last": "0.180.0"
+   },
+   "--remote": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--remote-transport": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   },
+   "--strict-config": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--tcp-upstream-proxy": {
+    "status": "supported",
+    "first": "0.172.0",
+    "last": "0.180.0"
+   },
+   "--use-agent-identity-auth": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--ws-audience": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   },
+   "--ws-auth": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   },
+   "--ws-issuer": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   },
+   "--ws-max-clock-skew-seconds": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   },
+   "--ws-shared-secret-file": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   },
+   "--ws-token-file": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   },
+   "--ws-token-sha256": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   }
+  },
+  "exec-server forward": {
+   "--aws-profile": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   },
+   "--aws-region": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   },
+   "--aws-service": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   },
+   "--aws-sigv4": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   },
+   "--config": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--connect": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--environment-id": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--executor-credential-stdin": {
+    "status": "supported",
+    "first": "0.166.0",
+    "last": "0.180.0"
+   },
+   "--exit-on-stdin-close": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--linux-sandbox-pid-namespace": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   },
+   "--linux-sandbox-transparent-tcp": {
+    "status": "supported",
+    "first": "0.172.0",
+    "last": "0.180.0"
+   },
+   "--name": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--proxy-private-ips-via-upstream": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   },
+   "--registration-bearer-stdin": {
+    "status": "supported",
+    "first": "0.172.0",
+    "last": "0.180.0"
+   },
+   "--remote": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--remote-transport": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   },
+   "--strict-config": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--tcp-upstream-proxy": {
+    "status": "supported",
+    "first": "0.172.0",
+    "last": "0.180.0"
+   },
+   "--use-agent-identity-auth": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   }
+  },
+  "features": {
+   "--config": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   }
+  },
+  "features disable": {
+   "--config": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   }
+  },
+  "features enable": {
+   "--config": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   }
+  },
+  "features list": {
+   "--config": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   }
+  },
+  "fork": {
+   "--add-dir": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--all": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--approve-for-me": {
+    "status": "supported",
+    "first": "0.147.0",
+    "last": "0.180.0"
+   },
+   "--ask-for-approval": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--cd": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--cloud": {
+    "status": "supported",
+    "first": "0.174.0",
+    "last": "0.180.0"
+   },
+   "--config": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--dangerously-bypass-approvals-and-sandbox": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--dangerously-bypass-hook-trust": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--env": {
+    "status": "supported",
+    "first": "0.174.0",
+    "last": "0.180.0"
+   },
+   "--full-auto": {
+    "status": "removed",
+    "first": "0.93.0",
+    "last": "0.125.0",
+    "removedIn": "0.128.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--image": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--last": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--local-provider": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--model": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--no-alt-screen": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--no-daemon": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   },
+   "--oss": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--profile": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--remote": {
+    "status": "supported",
+    "first": "0.118.0",
+    "last": "0.180.0"
+   },
+   "--remote-auth-token-env": {
+    "status": "supported",
+    "first": "0.118.0",
+    "last": "0.180.0"
+   },
+   "--sandbox": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--search": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--strict-config": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--version": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--worktree": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   }
+  },
+  "login": {
+   "--api-key": {
+    "status": "hidden",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--config": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--device-auth": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--with-access-token": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--with-agent-identity": {
+    "status": "removed",
+    "first": "0.128.0",
+    "last": "0.128.0",
+    "removedIn": "0.135.0"
+   },
+   "--with-api-key": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   }
+  },
+  "login status": {
+   "--config": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   }
+  },
+  "logout": {
+   "--config": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   }
+  },
+  "marketplace": {
+   "--config": {
+    "status": "command-gone",
+    "first": "0.121.0",
+    "last": "0.121.0"
+   },
+   "--disable": {
+    "status": "command-gone",
+    "first": "0.121.0",
+    "last": "0.121.0"
+   },
+   "--enable": {
+    "status": "command-gone",
+    "first": "0.121.0",
+    "last": "0.121.0"
+   },
+   "--help": {
+    "status": "command-gone",
+    "first": "0.121.0",
+    "last": "0.121.0"
+   }
+  },
+  "marketplace add": {
+   "--config": {
+    "status": "command-gone",
+    "first": "0.121.0",
+    "last": "0.121.0"
+   },
+   "--disable": {
+    "status": "command-gone",
+    "first": "0.121.0",
+    "last": "0.121.0"
+   },
+   "--enable": {
+    "status": "command-gone",
+    "first": "0.121.0",
+    "last": "0.121.0"
+   },
+   "--help": {
+    "status": "command-gone",
+    "first": "0.121.0",
+    "last": "0.121.0"
+   },
+   "--ref": {
+    "status": "command-gone",
+    "first": "0.121.0",
+    "last": "0.121.0"
+   },
+   "--sparse": {
+    "status": "command-gone",
+    "first": "0.121.0",
+    "last": "0.121.0"
+   }
+  },
+  "mcp": {
+   "--config": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   }
+  },
+  "mcp add": {
+   "--bearer-token-env-var": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--config": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--env": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--oauth-client-id": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--oauth-client-registration": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   },
+   "--oauth-client-secret": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   },
+   "--oauth-resource": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--url": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   }
+  },
+  "mcp get": {
+   "--config": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--json": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   }
+  },
+  "mcp list": {
+   "--config": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--json": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   }
+  },
+  "mcp login": {
+   "--config": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--no-browser": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   },
+   "--oauth-client-registration": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   },
+   "--scopes": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   }
+  },
+  "mcp logout": {
+   "--config": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   }
+  },
+  "mcp remove": {
+   "--config": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   }
+  },
+  "mcp serve": {
+   "--config": {
+    "status": "command-gone",
+    "first": "0.42.0",
+    "last": "0.42.0"
+   },
+   "--help": {
+    "status": "command-gone",
+    "first": "0.42.0",
+    "last": "0.42.0"
+   }
+  },
+  "mcp-server": {
+   "--config": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.151.0"
+   },
+   "--disable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.151.0"
+   },
+   "--enable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.151.0"
+   },
+   "--help": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.151.0"
+   },
+   "--strict-config": {
+    "status": "command-gone",
+    "first": "0.135.0",
+    "last": "0.151.0"
+   }
+  },
+  "migrate-nfs-db": {
+   "--config": {
+    "status": "supported",
+    "first": "0.166.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.166.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.166.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.166.0",
+    "last": "0.180.0"
+   },
+   "--staging-dir": {
+    "status": "supported",
+    "first": "0.166.0",
+    "last": "0.180.0"
+   }
+  },
+  "migrate-rollouts": {
+   "--apply": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   },
+   "--config": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   },
+   "--json": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   },
+   "--max-mib-per-second": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   },
+   "--thread": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   },
+   "--verbose": {
+    "status": "supported",
+    "first": "0.148.0",
+    "last": "0.180.0"
+   }
+  },
+  "plugin": {
+   "--config": {
+    "status": "supported",
+    "first": "0.122.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.122.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.122.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.122.0",
+    "last": "0.180.0"
+   }
+  },
+  "plugin add": {
+   "--config": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--json": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--marketplace": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   }
+  },
+  "plugin list": {
+   "--available": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--config": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--json": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--marketplace": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   }
+  },
+  "plugin marketplace": {
+   "--config": {
+    "status": "supported",
+    "first": "0.122.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.122.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.122.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.122.0",
+    "last": "0.180.0"
+   }
+  },
+  "plugin remove": {
+   "--config": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--json": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--marketplace": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   }
+  },
+  "proto": {
+   "--config": {
+    "status": "command-gone",
+    "first": "0.42.0",
+    "last": "0.42.0"
+   },
+   "--help": {
+    "status": "command-gone",
+    "first": "0.42.0",
+    "last": "0.42.0"
+   }
+  },
+  "queue": {
+   "--add-dir": {
+    "status": "hidden",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--approve-for-me": {
+    "status": "hidden",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--cd": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--config": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--dangerously-bypass-approvals-and-sandbox": {
+    "status": "hidden",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--dangerously-bypass-hook-trust": {
+    "status": "hidden",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--image": {
+    "status": "hidden",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--local-provider": {
+    "status": "hidden",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--message": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--model": {
+    "status": "hidden",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--oss": {
+    "status": "hidden",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--profile": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--remote": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--remote-auth-token-env": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--resume": {
+    "status": "supported",
+    "first": "0.166.0",
+    "last": "0.180.0"
+   },
+   "--sandbox": {
+    "status": "hidden",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--strict-config": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--thread": {
+    "status": "supported",
+    "first": "0.149.0",
+    "last": "0.180.0"
+   },
+   "--worktree": {
+    "status": "hidden",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   }
+  },
+  "remote-control": {
+   "--config": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--json": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--no-daemon": {
+    "status": "supported",
+    "first": "0.166.0",
+    "last": "0.180.0"
+   }
+  },
+  "remote-control pair": {
+   "--config": {
+    "status": "supported",
+    "first": "0.146.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.146.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.146.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.146.0",
+    "last": "0.180.0"
+   },
+   "--json": {
+    "status": "supported",
+    "first": "0.146.0",
+    "last": "0.180.0"
+   }
+  },
+  "remote-control start": {
+   "--config": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--json": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   }
+  },
+  "remote-control stop": {
+   "--config": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--json": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   }
+  },
+  "resume": {
+   "--add-dir": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--all": {
+    "status": "supported",
+    "first": "0.63.0",
+    "last": "0.180.0"
+   },
+   "--approve-for-me": {
+    "status": "supported",
+    "first": "0.147.0",
+    "last": "0.180.0"
+   },
+   "--ask-for-approval": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--cd": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--cloud": {
+    "status": "supported",
+    "first": "0.174.0",
+    "last": "0.180.0"
+   },
+   "--config": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--dangerously-bypass-approvals-and-sandbox": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--dangerously-bypass-hook-trust": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--env": {
+    "status": "supported",
+    "first": "0.174.0",
+    "last": "0.180.0"
+   },
+   "--full-auto": {
+    "status": "removed",
+    "first": "0.42.0",
+    "last": "0.125.0",
+    "removedIn": "0.128.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--image": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--include-non-interactive": {
+    "status": "supported",
+    "first": "0.118.0",
+    "last": "0.180.0"
+   },
+   "--last": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--local-provider": {
+    "status": "supported",
+    "first": "0.63.0",
+    "last": "0.180.0"
+   },
+   "--model": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--no-alt-screen": {
+    "status": "supported",
+    "first": "0.93.0",
+    "last": "0.180.0"
+   },
+   "--no-daemon": {
+    "status": "supported",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   },
+   "--oss": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--profile": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--remote": {
+    "status": "supported",
+    "first": "0.118.0",
+    "last": "0.180.0"
+   },
+   "--remote-auth-token-env": {
+    "status": "supported",
+    "first": "0.118.0",
+    "last": "0.180.0"
+   },
+   "--sandbox": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--search": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--strict-config": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--version": {
+    "status": "supported",
+    "first": "0.42.0",
+    "last": "0.180.0"
+   },
+   "--worktree": {
+    "status": "hidden",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   }
+  },
+  "review": {
+   "--base": {
+    "status": "supported",
+    "first": "0.77.0",
+    "last": "0.180.0"
+   },
+   "--commit": {
+    "status": "supported",
+    "first": "0.77.0",
+    "last": "0.180.0"
+   },
+   "--config": {
+    "status": "supported",
+    "first": "0.77.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.77.0",
+    "last": "0.180.0"
+   },
+   "--effort": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.77.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.77.0",
+    "last": "0.180.0"
+   },
+   "--no-read-memories": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--read-memories": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--reasoning-summary": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--service-tier": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   },
+   "--strict-config": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--title": {
+    "status": "supported",
+    "first": "0.77.0",
+    "last": "0.180.0"
+   },
+   "--trust": {
+    "status": "supported",
+    "first": "0.172.0",
+    "last": "0.180.0"
+   },
+   "--uncommitted": {
+    "status": "supported",
+    "first": "0.77.0",
+    "last": "0.180.0"
+   },
+   "--verbosity": {
+    "status": "supported",
+    "first": "0.180.0",
+    "last": "0.180.0"
+   }
+  },
+  "sandbox": {
+   "--cd": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--config": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.53.0",
+    "last": "0.180.0"
+   },
+   "--include-managed-config": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--permission-profile": {
+    "status": "supported",
+    "first": "0.146.0",
+    "last": "0.180.0"
+   },
+   "--permissions-profile": {
+    "status": "hidden",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--profile": {
+    "status": "supported",
+    "first": "0.135.0",
+    "last": "0.180.0"
+   },
+   "--sandbox-state-disable-network": {
+    "status": "supported",
+    "first": "0.146.0",
+    "last": "0.180.0"
+   },
+   "--sandbox-state-json": {
+    "status": "supported",
+    "first": "0.146.0",
+    "last": "0.180.0"
+   },
+   "--sandbox-state-readable-root": {
+    "status": "supported",
+    "first": "0.146.0",
+    "last": "0.180.0"
+   },
+   "--transparent-tcp": {
+    "status": "supported",
+    "first": "0.172.0",
+    "last": "0.180.0"
+   }
+  },
+  "sandbox landlock": {
+   "--cd": {
+    "status": "command-gone",
+    "first": "0.128.0",
+    "last": "0.128.0"
+   },
+   "--config": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.128.0"
+   },
+   "--disable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.128.0"
+   },
+   "--enable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.128.0"
+   },
+   "--full-auto": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.125.0"
+   },
+   "--help": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.128.0"
+   },
+   "--include-managed-config": {
+    "status": "command-gone",
+    "first": "0.128.0",
+    "last": "0.128.0"
+   },
+   "--permissions-profile": {
+    "status": "command-gone",
+    "first": "0.128.0",
+    "last": "0.128.0"
+   }
+  },
+  "sandbox linux": {
+   "--cd": {
+    "status": "command-gone",
+    "first": "0.128.0",
+    "last": "0.128.0"
+   },
+   "--config": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.128.0"
+   },
+   "--disable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.128.0"
+   },
+   "--enable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.128.0"
+   },
+   "--full-auto": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.125.0"
+   },
+   "--help": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.128.0"
+   },
+   "--include-managed-config": {
+    "status": "command-gone",
+    "first": "0.128.0",
+    "last": "0.128.0"
+   },
+   "--permissions-profile": {
+    "status": "command-gone",
+    "first": "0.128.0",
+    "last": "0.128.0"
+   }
+  },
+  "sandbox macos": {
+   "--allow-unix-socket": {
+    "status": "command-gone",
+    "first": "0.121.0",
+    "last": "0.128.0"
+   },
+   "--cd": {
+    "status": "command-gone",
+    "first": "0.128.0",
+    "last": "0.128.0"
+   },
+   "--config": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.128.0"
+   },
+   "--disable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.128.0"
+   },
+   "--enable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.128.0"
+   },
+   "--full-auto": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.125.0"
+   },
+   "--help": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.128.0"
+   },
+   "--include-managed-config": {
+    "status": "command-gone",
+    "first": "0.128.0",
+    "last": "0.128.0"
+   },
+   "--log-denials": {
+    "status": "command-gone",
+    "first": "0.63.0",
+    "last": "0.128.0"
+   },
+   "--permissions-profile": {
+    "status": "command-gone",
+    "first": "0.128.0",
+    "last": "0.128.0"
+   }
+  },
+  "sandbox seatbelt": {
+   "--allow-unix-socket": {
+    "status": "command-gone",
+    "first": "0.121.0",
+    "last": "0.128.0"
+   },
+   "--cd": {
+    "status": "command-gone",
+    "first": "0.128.0",
+    "last": "0.128.0"
+   },
+   "--config": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.128.0"
+   },
+   "--disable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.128.0"
+   },
+   "--enable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.128.0"
+   },
+   "--full-auto": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.125.0"
+   },
+   "--help": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.128.0"
+   },
+   "--include-managed-config": {
+    "status": "command-gone",
+    "first": "0.128.0",
+    "last": "0.128.0"
+   },
+   "--log-denials": {
+    "status": "command-gone",
+    "first": "0.63.0",
+    "last": "0.128.0"
+   },
+   "--permissions-profile": {
+    "status": "command-gone",
+    "first": "0.128.0",
+    "last": "0.128.0"
+   }
+  },
+  "sandbox uninstall": {
+   "--config": {
+    "status": "supported",
+    "first": "0.166.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.166.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.166.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.166.0",
+    "last": "0.180.0"
+   }
+  },
+  "sandbox windows": {
+   "--cd": {
+    "status": "command-gone",
+    "first": "0.128.0",
+    "last": "0.128.0"
+   },
+   "--config": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.128.0"
+   },
+   "--disable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.128.0"
+   },
+   "--enable": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.128.0"
+   },
+   "--full-auto": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.125.0"
+   },
+   "--help": {
+    "status": "command-gone",
+    "first": "0.53.0",
+    "last": "0.128.0"
+   },
+   "--include-managed-config": {
+    "status": "command-gone",
+    "first": "0.128.0",
+    "last": "0.128.0"
+   },
+   "--permissions-profile": {
+    "status": "command-gone",
+    "first": "0.128.0",
+    "last": "0.128.0"
+   }
+  },
+  "unarchive": {
+   "--add-dir": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--approve-for-me": {
+    "status": "supported",
+    "first": "0.147.0",
+    "last": "0.180.0"
+   },
+   "--cd": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--config": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--dangerously-bypass-approvals-and-sandbox": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--dangerously-bypass-hook-trust": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--image": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--local-provider": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--model": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--oss": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--profile": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--remote": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--remote-auth-token-env": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--sandbox": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--strict-config": {
+    "status": "supported",
+    "first": "0.142.4",
+    "last": "0.180.0"
+   },
+   "--worktree": {
+    "status": "hidden",
+    "first": "0.159.3",
+    "last": "0.180.0"
+   }
+  },
+  "update": {
+   "--config": {
+    "status": "supported",
+    "first": "0.128.0",
+    "last": "0.180.0"
+   },
+   "--disable": {
+    "status": "supported",
+    "first": "0.128.0",
+    "last": "0.180.0"
+   },
+   "--enable": {
+    "status": "supported",
+    "first": "0.128.0",
+    "last": "0.180.0"
+   },
+   "--help": {
+    "status": "supported",
+    "first": "0.128.0",
+    "last": "0.180.0"
+   }
+  }
+ }
+}

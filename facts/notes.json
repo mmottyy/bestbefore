@@ -1,0 +1,11 @@
+{
+  "codex": {
+    "--full-auto": {
+      "use": "--sandbox workspace-write",
+      "source": "codex 0.146.0 itself prints: `--full-auto` is deprecated; use `--sandbox workspace-write` instead."
+    }
+  },
+  "claude": {
+    "--mcp-debug": { "use": "--debug", "source": "claude 2.1.159 --help: [DEPRECATED. Use --debug instead]" }
+  }
+}
