@@ -49,7 +49,7 @@ test("settings: aliases are asked again, removed ones can come back", async () =
 test("official pages: only rows that are clearly about a model", () => {
   const claude = claudeModels("### 2030-01-01: X\n\n| Retirement date | Deprecated model | Recommended replacement |\n| --- | --- | --- |\n| March 5, 2030 | `claude-x-1-20290101` | `claude-x-2` or `claude-x-3` |\n\nThis retirement includes `claude-x-1`, the same model’s ID without a date.\n");
   assert.deepEqual(claude, { "claude-x-1-20290101": { date: "2030-03-05", use: "claude-x-2" }, "claude-x-1": { date: "2030-03-05", use: "claude-x-2" } });
-  const openai = openaiModels("| Shutdown date | Affected model | Status | Recommended replacement | Notice date |\n| --- | --- | --- | --- | --- |\n| **Jan 4, 2030** | `gpt-x`, `gpt-x-2029` | Deprecated | `gpt-y` | Jan 1, 2029 |\n| **Jan 4, 2030** | Fine-tuning of `gpt-z` | Deprecated | `gpt-y` | Jan 1, 2029 |\n");
+  const openai = openaiModels("| Shutdown date | Affected model | Status | Recommended replacement | Notice date |\n| --- | --- | --- | --- | --- |\n| **Jan 4, 2030** | <a id=\"2029-x\"></a>`gpt-x`, `gpt-x-2029` | Deprecated | `gpt-y` | Jan 1, 2029 |\n| **Jan 4, 2030** | Fine-tuning of `gpt-z` | Deprecated | `gpt-y` | Jan 1, 2029 |\n");
   assert.deepEqual(openai, { "gpt-x": { date: "2030-01-04", use: "gpt-y" }, "gpt-x-2029": { date: "2030-01-04", use: "gpt-y" } });
   assert.deepEqual(claudeSettings("| [`a`](#a) | Removed in v2.1.5, with `b` | T | S |\n| [`c`](#c) | Does nothing in v2.1.6 and later | T | S |\n| [`d`](#d) | Deprecated; use `e` to x | T | S |\n| [`f`](#f) | Fine | T | S |"),
     { removed: { a: { removedIn: "2.1.5" }, c: { removedIn: "2.1.6" } }, deprecated: { d: { use: "e" } } });

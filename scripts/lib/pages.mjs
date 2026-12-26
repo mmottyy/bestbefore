@@ -3,7 +3,7 @@ const ID = /^(claude-[a-z0-9.-]+|gpt-[a-z0-9.-]+|o[1-9][a-z0-9.-]*|codex-[a-z0-9
 const cells = (line) => line.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
 const ids = (cell) => [...cell.matchAll(/`([^`]+)`/g)].map((m) => m[1]);
 // the cell must hold model names only, so "fine-tuning of `x`" is not taken as "x is gone"
-const onlyIds = (cell) => (/^[\s,*]*$/.test(cell.replace(/`[^`]+`/g, "").replace(/\band\b|<br\s*\/?>/g, "")) ? ids(cell).filter((i) => ID.test(i)) : []);
+const onlyIds = (cell) => (/^[\s,*]*$/.test(cell.replace(/`[^`]+`/g, "").replace(/<a id="[^"]*"><\/a>|\band\b|<br\s*\/?>/g, "")) ? ids(cell).filter((i) => ID.test(i)) : []);
 export const isoDate = (text) => {
   const m = text.replace(/\*/g, "").match(/^([A-Z][a-z]{2})[a-z]* (\d{1,2}), (\d{4})$/);
   const month = m && ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].indexOf(m[1]) + 1;
