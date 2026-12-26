@@ -328,6 +328,7 @@
   "codex-mini-latest": {
    "where": "OpenAI API",
    "date": "2026-02-12",
+   "use": "gpt-5-codex-mini",
    "source": "https://developers.openai.com/api/docs/deprecations"
   },
   "gpt-5.5": {
@@ -348,6 +349,484 @@
    "date": "2026-08-31",
    "source": "https://learn.chatgpt.com/docs/models.md",
    "partial": "API keys still work"
+  },
+  "gpt-4o-mini-tts": {
+   "where": "OpenAI API",
+   "date": "2027-01-06",
+   "use": "gpt-realtime-2.1-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4o-mini-tts-2025-03-20": {
+   "where": "OpenAI API",
+   "date": "2027-01-06",
+   "use": "gpt-realtime-2.1-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4o-mini-tts-2025-12-15": {
+   "where": "OpenAI API",
+   "date": "2027-01-06",
+   "use": "gpt-realtime-2.1-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-realtime": {
+   "where": "OpenAI API",
+   "date": "2027-01-20",
+   "use": "gpt-realtime-2.1",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-realtime-2025-08-28": {
+   "where": "OpenAI API",
+   "date": "2027-01-20",
+   "use": "gpt-realtime-2.1",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-audio": {
+   "where": "OpenAI API",
+   "date": "2027-01-20",
+   "use": "gpt-audio-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-audio-2025-08-28": {
+   "where": "OpenAI API",
+   "date": "2027-01-20",
+   "use": "gpt-audio-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4o-audio": {
+   "where": "OpenAI API",
+   "date": "2027-01-20",
+   "use": "gpt-audio-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4o-realtime": {
+   "where": "OpenAI API",
+   "date": "2027-01-20",
+   "use": "gpt-realtime-2.1",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-realtime-mini": {
+   "where": "OpenAI API",
+   "date": "2027-01-20",
+   "use": "gpt-realtime-2.1-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-realtime-mini-2025-12-15": {
+   "where": "OpenAI API",
+   "date": "2027-01-20",
+   "use": "gpt-realtime-2.1-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-audio-mini": {
+   "where": "OpenAI API",
+   "date": "2027-01-20",
+   "use": "gpt-audio-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-audio-mini-2025-12-15": {
+   "where": "OpenAI API",
+   "date": "2027-01-20",
+   "use": "gpt-audio-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4o-mini-realtime": {
+   "where": "OpenAI API",
+   "date": "2027-01-20",
+   "use": "gpt-realtime-2.1-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4o-mini-audio": {
+   "where": "OpenAI API",
+   "date": "2027-01-20",
+   "use": "gpt-audio-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4o-mini-transcribe-2025-03-20": {
+   "where": "OpenAI API",
+   "date": "2027-01-20",
+   "use": "gpt-4o-mini-transcribe-2025-12-15",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-5.5-cyber-preview": {
+   "where": "OpenAI API",
+   "date": "2027-02-01",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-image-2": {
+   "where": "OpenAI API",
+   "date": "2027-02-10",
+   "use": "gpt-image-2.6-sunburst",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-image-2-2026-04-21": {
+   "where": "OpenAI API",
+   "date": "2027-02-10",
+   "use": "gpt-image-2.6-sunburst",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4o-transcribe": {
+   "where": "OpenAI API",
+   "date": "2027-02-26",
+   "use": "gpt-live-transcribe",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4o-mini-transcribe": {
+   "where": "OpenAI API",
+   "date": "2027-02-26",
+   "use": "gpt-live-transcribe",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4o-mini-transcribe-2025-12-15": {
+   "where": "OpenAI API",
+   "date": "2027-02-26",
+   "use": "gpt-live-transcribe",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4o-transcribe-diarize": {
+   "where": "OpenAI API",
+   "date": "2027-02-26",
+   "use": "gpt-live-transcribe",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-5.4-nano": {
+   "where": "OpenAI API",
+   "date": "2027-04-01",
+   "use": "gpt-6-luna",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-5.4-nano-2026-03-17": {
+   "where": "OpenAI API",
+   "date": "2027-04-01",
+   "use": "gpt-6-luna",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-5.1": {
+   "where": "OpenAI API",
+   "date": "2027-04-01",
+   "use": "gpt-6.2-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-5.1-2025-11-13": {
+   "where": "OpenAI API",
+   "date": "2027-04-01",
+   "use": "gpt-6.2-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-realtime-2": {
+   "where": "OpenAI API",
+   "date": "2027-06-01",
+   "use": "gpt-realtime-2.1",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-live-1": {
+   "where": "OpenAI API",
+   "date": "2027-06-01",
+   "use": "gpt-live-1.1",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-5-nano": {
+   "where": "OpenAI API",
+   "date": "2026-12-11",
+   "use": "gpt-6-luna",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-5-nano-2025-08-07": {
+   "where": "OpenAI API",
+   "date": "2026-12-11",
+   "use": "gpt-6-luna",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-5-pro": {
+   "where": "OpenAI API",
+   "date": "2026-12-11",
+   "use": "gpt-6.2-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-5-pro-2025-10-06": {
+   "where": "OpenAI API",
+   "date": "2026-12-11",
+   "use": "gpt-6.2-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "o3-pro": {
+   "where": "OpenAI API",
+   "date": "2026-12-11",
+   "use": "gpt-6.2-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "o3-pro-2025-06-10": {
+   "where": "OpenAI API",
+   "date": "2026-12-11",
+   "use": "gpt-6.2-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-image-1-mini": {
+   "where": "OpenAI API",
+   "date": "2026-12-01",
+   "use": "gpt-image-2.6-sunburst",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-image-1.5": {
+   "where": "OpenAI API",
+   "date": "2026-12-01",
+   "use": "gpt-image-2.6-sunburst",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-image-1.5-2025-12-16": {
+   "where": "OpenAI API",
+   "date": "2026-12-01",
+   "use": "gpt-image-2.6-sunburst",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "chatgpt-image-latest": {
+   "where": "OpenAI API",
+   "date": "2026-12-01",
+   "use": "gpt-image-2.6-sunburst",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-3.5-turbo-0125": {
+   "where": "OpenAI API",
+   "date": "2026-10-23",
+   "use": "gpt-5.6-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-3.5-turbo": {
+   "where": "OpenAI API",
+   "date": "2026-10-23",
+   "use": "gpt-5.6-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-3.5-turbo-completions": {
+   "where": "OpenAI API",
+   "date": "2026-10-23",
+   "use": "gpt-5.6-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4-0613-completions": {
+   "where": "OpenAI API",
+   "date": "2026-10-23",
+   "use": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4-completions": {
+   "where": "OpenAI API",
+   "date": "2026-10-23",
+   "use": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4-1106-preview": {
+   "where": "OpenAI API",
+   "date": "2026-10-23",
+   "use": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4-turbo-completions": {
+   "where": "OpenAI API",
+   "date": "2026-10-23",
+   "use": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4.1-nano": {
+   "where": "OpenAI API",
+   "date": "2026-10-23",
+   "use": "gpt-5.6-luna",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4.1-nano-2025-04-14": {
+   "where": "OpenAI API",
+   "date": "2026-10-23",
+   "use": "gpt-5.6-luna",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-image-1": {
+   "where": "OpenAI API",
+   "date": "2026-10-23",
+   "use": "gpt-image-2.5-sunburst",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "o1-pro-2025-03-19": {
+   "where": "OpenAI API",
+   "date": "2026-10-23",
+   "use": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "o1-pro": {
+   "where": "OpenAI API",
+   "date": "2026-10-23",
+   "use": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-5.4-cyber": {
+   "where": "OpenAI API",
+   "date": "2026-10-01",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-3.5-turbo-instruct": {
+   "where": "OpenAI API",
+   "date": "2026-09-28",
+   "use": "gpt-5.6-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-3.5-turbo-1106": {
+   "where": "OpenAI API",
+   "date": "2026-09-28",
+   "use": "gpt-5.6-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-5.2-chat-latest": {
+   "where": "OpenAI API",
+   "date": "2026-08-10",
+   "use": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-5.3-chat-latest": {
+   "where": "OpenAI API",
+   "date": "2026-08-10",
+   "use": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4o-mini-search-preview-2025-03-11": {
+   "where": "OpenAI API",
+   "date": "2026-07-23",
+   "use": "gpt-5.6-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4o-search-preview-2025-03-11": {
+   "where": "OpenAI API",
+   "date": "2026-07-23",
+   "use": "gpt-5.6-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-5.1-chat-latest": {
+   "where": "OpenAI API",
+   "date": "2026-07-23",
+   "use": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-5.1-codex-max": {
+   "where": "OpenAI API",
+   "date": "2026-07-23",
+   "use": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-5.1-codex-mini": {
+   "where": "OpenAI API",
+   "date": "2026-07-23",
+   "use": "gpt-5.6-terra",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-audio-mini-2025-10-06": {
+   "where": "OpenAI API",
+   "date": "2026-07-23",
+   "use": "gpt-audio-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-realtime-mini-2025-10-06": {
+   "where": "OpenAI API",
+   "date": "2026-07-23",
+   "use": "gpt-realtime-2.1-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "o3-deep-research-2025-06-26": {
+   "where": "OpenAI API",
+   "date": "2026-07-23",
+   "use": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "o3-deep-research": {
+   "where": "OpenAI API",
+   "date": "2026-07-23",
+   "use": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "o4-mini-deep-research-2025-06-26": {
+   "where": "OpenAI API",
+   "date": "2026-07-23",
+   "use": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "o4-mini-deep-research": {
+   "where": "OpenAI API",
+   "date": "2026-07-23",
+   "use": "gpt-5.6-sol",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4o-realtime-preview": {
+   "where": "OpenAI API",
+   "date": "2026-05-07",
+   "use": "gpt-realtime-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4o-realtime-preview-2025-06-03": {
+   "where": "OpenAI API",
+   "date": "2026-05-07",
+   "use": "gpt-realtime-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4o-realtime-preview-2024-12-17": {
+   "where": "OpenAI API",
+   "date": "2026-05-07",
+   "use": "gpt-realtime-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4o-mini-realtime-preview": {
+   "where": "OpenAI API",
+   "date": "2026-05-07",
+   "use": "gpt-realtime-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4o-audio-preview": {
+   "where": "OpenAI API",
+   "date": "2026-05-07",
+   "use": "gpt-audio-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4o-mini-audio-preview": {
+   "where": "OpenAI API",
+   "date": "2026-05-07",
+   "use": "gpt-audio-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4-0314": {
+   "where": "OpenAI API",
+   "date": "2026-03-26",
+   "use": "gpt-5",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "chatgpt-4o-latest": {
+   "where": "OpenAI API",
+   "date": "2026-02-17",
+   "use": "gpt-5.1-chat-latest",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "o1-mini": {
+   "where": "OpenAI API",
+   "date": "2025-10-27",
+   "use": "o4-mini",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4o-realtime-preview-2024-10-01": {
+   "where": "OpenAI API",
+   "date": "2025-10-10",
+   "use": "gpt-realtime-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4o-audio-preview-2024-10-01": {
+   "where": "OpenAI API",
+   "date": "2025-10-10",
+   "use": "gpt-audio-1.5",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "o1-preview": {
+   "where": "OpenAI API",
+   "date": "2025-07-28",
+   "use": "o3",
+   "source": "https://developers.openai.com/api/docs/deprecations"
+  },
+  "gpt-4.5-preview": {
+   "where": "OpenAI API",
+   "date": "2025-07-14",
+   "use": "gpt-4.1",
+   "source": "https://developers.openai.com/api/docs/deprecations"
   }
  }
 }
