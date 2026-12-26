@@ -5,17 +5,18 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { facts, judge } from "../src/check.js";
+import { facts, judge, judgeModel, judgeSetting } from "../src/check.js";
 import { parseCommands, snippets } from "../src/extract.js";
+import { settingsIn } from "../src/settings.js";
 
-const items = (text, target) => parseCommands(text).flatMap((c) => judge(c, target)).map((f) => f.item);
+const items = (text, target) => parseCommands(text).flatMap((c) => judge(c, target, "2026-12-26")).map((f) => f.item.split(" ").at(-1));
 const inMarkdown = (md) => [...snippets(md, "markdown")].flatMap((s) => items(s.text).map((i) => `${s.line} ${i}`));
 
 test("reports options and subcommands the parser rejects", () => {
   for (const [text, expected] of [
     ["codex exec --full-auto hi", "--full-auto"],
     ["codex --full-auto", "--full-auto"],
-    ["codex -m gpt-5 exec --json --full-auto -", "--full-auto"],
+    ["codex -m gpt-6.2-sol exec --json --full-auto -", "--full-auto"],
     ["cat a.md | codex exec --full-auto -", "--full-auto"],
     ["OUT=$(timeout 900 codex exec --full-auto hi)", "--full-auto"],
     ["FOO=1 npx -y codex exec --full-auto", "--full-auto"],
@@ -53,6 +54,27 @@ test("every suggested replacement exists in the latest version", () => {
   assert.equal(facts.claude.flags[""]["--debug"].status, "supported");
 });
 
+const DAY = "2026-12-26";
+const inFile = (path, text) => [...settingsIn(text, path)].flatMap((s) => (s.kind === "model" ? judgeModel(s.key, DAY, s.codex) : judgeSetting(s.kind, s.key, facts[s.kind === "claude-setting" ? "claude" : "codex"].versions.at(-1))).map((f) => `${s.line} ${f.level} ${f.item}`));
+
+test("model names: expired, expiring, and only where they are set", () => {
+  assert.deepEqual(inFile("skills/a/SKILL.md", "---\nname: a\nmodel: claude-sonnet-4-5\n---\nWe compared claude-sonnet-4-5 and o3."), ["3 expired claude-sonnet-4-5"]);
+  assert.deepEqual(inFile("a.md", "```yaml\nmodel: gpt-4o\n```"), ["2 soon gpt-4o"]);
+  assert.deepEqual(judgeModel("gpt-4o", "2027-01-14").map((f) => f.level), ["expired"]);
+  assert.deepEqual(judge(parseCommands("codex exec -m gpt-5.5 hi")[0], undefined, DAY).map((f) => f.level), ["soon"]);
+  for (const md of ["```yaml\nmodel: opus\n```", "```yaml\nmodel: gpt-5.5\n```", "On Amazon Bedrock:\n```yaml\nmodel: claude-sonnet-4-5\n```", '**Response:**\n```json\n{\n "model": "gpt-4"\n}\n```'])
+    assert.deepEqual(inFile("a.md", md), [], md);
+  assert.deepEqual(inFile("catalog/2026-06.yaml", "model: claude-sonnet-4-5"), []);
+});
+
+test("settings: unknown to the current tool, aliases left alone", () => {
+  assert.deepEqual(inFile(".codex/config.toml", "model = \"gpt-6.2-sol\"\n[agents]\nmax_threads = 6\n[tools]\nview_image = true\n[features]\nhooks = true\ntui2 = true"), ["5 expired tools.view_image", "8 expired features.tui2"]);
+  assert.deepEqual(inFile("a.md", "Codex:\n```toml\n[profiles.fast]\nexperimental_instructions_file = \"a.md\"\n```"), ["4 expired profiles.fast.experimental_instructions_file"]);
+  assert.deepEqual(inFile("a.md", "Other tool:\n```toml\n[tools]\nview_image = true\n```"), []);
+  assert.deepEqual(inFile(".claude/settings.json", '{\n "taskOutputMaxChars": 1,\n "includeCoAuthoredBy": false\n}'), ["2 expired taskOutputMaxChars", "3 soon includeCoAuthoredBy"]);
+  assert.deepEqual(items("codex exec -c tools.view_image=true hi"), ["tools.view_image"]);
+});
+
 test("command line: exit codes, JSON, and no terminal escapes from scanned files", () => {
   const dir = mkdtempSync(join(tmpdir(), "bb-"));
   const bin = fileURLToPath(new URL("../bin/bestbefore.js", import.meta.url));
@@ -66,6 +88,9 @@ test("command line: exit codes, JSON, and no terminal escapes from scanned files
     assert.ok(!bad.stdout.includes("\x1b"));
     assert.equal(JSON.parse(run(dir, "--json").stdout).findings[0].line, 1);
     assert.equal(run(dir, "--codex", "0.146.0").status, 0);
+    writeFileSync(join(dir, "AGENTS.md"), "```json\n\"includeCoAuthoredBy\": false // .claude/settings.json\n```\n");
+    assert.equal(run(dir).status, 0);
+    assert.equal(run(dir, "--strict").status, 1);
     assert.equal(run(join(dir, "nope")).status, 2);
     assert.equal(run("--codex", "latest").status, 2);
   } finally { rmSync(dir, { recursive: true, force: true }); }

@@ -1,28 +1,72 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { basename, join, relative } from "node:path";
-import { parseCommands, snippets } from "./extract.js";
+import { HISTORY, IGNORE, parseCommands, snippets } from "./extract.js";
+import { settingsIn } from "./settings.js";
 import { compareVersions } from "./version.js";
 
 const load = (name) => JSON.parse(readFileSync(new URL(`../facts/${name}.json`, import.meta.url), "utf8"));
 export const facts = { codex: load("codex"), claude: load("claude") };
 const notes = load("notes");
+const { models } = load("models");
+const claudeSettings = load("claude-settings");
+const codexSettings = Object.entries(load("codex-settings").removed).map(([key, fact]) => ({ ...fact, match: new RegExp(`^${key.split(".").map((p) => (p === "*" ? "[^.]+" : p)).join("\\.")}(\\.|$)`) }));
+
+export function judgeModel(id, today, inCodex = false) {
+  const m = Object.hasOwn(models, id) && models[id];
+  if (!m || (m.partial && !inCodex)) return []; // only a problem for Codex itself
+  const past = m.date <= today;
+  const why = past ? `retired ${m.date}` : `retires ${m.date}`;
+  return [{ kind: "model", item: id, level: past && !m.partial ? "expired" : "soon", why: `${why} (${m.where}${m.partial ? `; ${m.partial}` : ""})`, use: m.use, source: m.source }];
+}
+
+export function judgeSetting(kind, key, target) {
+  if (kind === "codex-setting") {
+    const plain = key.replace(/^profiles\.[^.]+\./, "");
+    const f = codexSettings.find((c) => c.match.test(plain));
+    return f && compareVersions(target, f.removedIn) >= 0 ? [{ kind, item: key, level: "expired", why: `setting known up to codex ${f.last}, unknown since ${f.removedIn}`, use: notes["codex-settings"]?.[plain]?.use }] : [];
+  }
+  const own = (o) => Object.hasOwn(o, key) && compareVersions(target, o[key].removedIn) >= 0 && o[key];
+  const gone = own(claudeSettings.removed), old = own(claudeSettings.deprecated);
+  if (gone) return [{ kind, item: key, level: "expired", why: `setting has no effect since claude ${gone.removedIn}`, source: claudeSettings.source }];
+  return old ? [{ kind, item: key, level: "soon", why: `setting deprecated since claude ${old.removedIn}, still read`, use: old.use, source: claudeSettings.source }] : [];
+}
 
 const SKIP_DIRS = new Set([".git", "node_modules", "vendor", "dist", "build", "coverage", "fixtures", "__fixtures__"]);
 const SKIP_FILES = /changelog|release-?notes|history\.md|migration/i;
 const kindOf = (name) => (/\.(md|mdc|mdx)$/i.test(name) ? "markdown" : /\.(sh|bash|zsh|ya?ml)$/i.test(name) ? "shell" : null);
+const isConfig = (path) => /(^|[\\/])(\.codex[\\/].*\.toml|\.claude[\\/].*settings[^\\/]*\.json|settings\.local\.json)$/i.test(path);
 
 export function* files(root) {
   if (statSync(root).isFile()) { yield root; return; }
   for (const entry of readdirSync(root, { withFileTypes: true })) {
     const path = join(root, entry.name);
     if (entry.isDirectory()) { if (!SKIP_DIRS.has(entry.name)) yield* files(path); }
-    else if (entry.isFile() && kindOf(entry.name) && !SKIP_FILES.test(entry.name)) yield path;
+    else if (entry.isFile() && (kindOf(entry.name) || isConfig(path)) && !SKIP_FILES.test(entry.name)) yield path;
   }
 }
 
+const expired = (tool, path, item, { last, removedIn }) => ({ kind: "command", item: [tool, path, item].filter(Boolean).join(" "), level: "expired", why: `works in ${last}, rejected since ${removedIn}`, ...notes[tool]?.[item] });
 const removedBy = (fact, target) => fact?.status === "removed" && compareVersions(target, fact.removedIn) >= 0;
 
-export function judge({ tool, args }, target = facts[tool].versions.at(-1)) {
+const MODEL_FLAGS = new Set(["--model", "--fallback-model", "-m"]);
+const today = () => new Date().toISOString().slice(0, 10);
+
+function judgeValues({ tool, args }, target, day) {
+  return args.flatMap(({ value }, i) => {
+    const [flag, inline] = value.startsWith("--") && value.includes("=") ? [value.slice(0, value.indexOf("=")), value.slice(value.indexOf("=") + 1)] : [value, args[i + 1]?.value];
+    if (args[i].quoted && !value.startsWith("--")) return [];
+    if (MODEL_FLAGS.has(flag) && inline && (flag !== "-m" || tool === "codex")) return judgeModel(inline, day, tool === "codex");
+    const set = tool === "codex" && (flag === "-c" || flag === "--config") && inline?.match(/^([\w.-]+)=(.*)$/);
+    if (!set) return [];
+    return [...judgeSetting("codex-setting", set[1], target), ...(set[1] === "model" ? judgeModel(set[2].replace(/["']/g, ""), day, true) : [])];
+  });
+}
+
+export function judge(command, target = facts[command.tool].versions.at(-1), day = today()) {
+  return [...judgeOptions(command, target), ...judgeValues(command, target, day)];
+}
+
+function judgeOptions({ tool, args }, target) {
   const { commands, flags } = facts[tool];
   const found = [];
   let path = "", previousWasFlag = false, open = true;
@@ -30,14 +74,14 @@ export function judge({ tool, args }, target = facts[tool].versions.at(-1)) {
     const flag = quoted ? null : value.match(/^(--[a-zA-Z][\w-]*)(=.*)?$/);
     if (flag) {
       const fact = flags[path]?.[flag[1]];
-      if (removedBy(fact, target)) found.push({ tool, path, item: flag[1], ...fact, ...notes[tool]?.[flag[1]] });
+      if (removedBy(fact, target)) found.push(expired(tool, path, flag[1], fact));
       previousWasFlag = !flag[2];
       continue;
     }
     if (!quoted && /^-[a-zA-Z]$/.test(value)) { previousWasFlag = true; continue; }
     const next = path ? `${path} ${value}` : value;
     if (open && !quoted && commands[next]) {
-      if (removedBy(commands[next], target)) return [...found, { tool, path, item: value, command: true, ...commands[next] }];
+      if (removedBy(commands[next], target)) return [...found, expired(tool, path, value, commands[next])];
       path = next;
     } else if (!previousWasFlag) open = false; // a prompt or another positional argument
     previousWasFlag = false;
@@ -45,19 +89,29 @@ export function judge({ tool, args }, target = facts[tool].versions.at(-1)) {
   return found;
 }
 
-export function scan(root, targets = {}) {
+export function scan(root, targets = {}, day = today()) {
   const findings = [];
-  let count = 0, commands = 0;
+  let count = 0, checked = 0;
   for (const file of files(root)) {
     count += 1;
     const content = readFileSync(file, "utf8");
-    if (!/codex|claude/.test(content)) continue;
-    for (const { line, text } of snippets(content, kindOf(basename(file)))) {
-      for (const command of parseCommands(text)) {
-        commands += 1;
-        for (const f of judge(command, targets[command.tool])) findings.push({ file: relative(root, file) || basename(file), line, text: text.trim(), ...f });
+    const name = relative(root, file) || basename(file);
+    const add = (at, found) => findings.push(...found.map((f) => ({ file: name, line: at.line, text: at.text.trim(), ...f })));
+    if (/codex|claude/.test(content) && kindOf(basename(file))) {
+      for (const at of snippets(content, kindOf(basename(file)))) {
+        for (const command of parseCommands(at.text)) {
+          checked += 1;
+          add(at, judge(command, targets[command.tool], day));
+        }
       }
     }
+    const lines = content.split(/\r?\n/);
+    for (const at of settingsIn(content, name)) {
+      checked += 1;
+      if (HISTORY.test(at.text) || IGNORE.test(at.text) || IGNORE.test(lines[at.line - 2] ?? "")) continue;
+      const tool = at.kind === "claude-setting" ? "claude" : "codex";
+      add(at, at.kind === "model" ? judgeModel(at.key, day, at.codex) : judgeSetting(at.kind, at.key, targets[tool] ?? facts[tool].versions.at(-1)));
+    }
   }
-  return { files: count, commands, findings };
+  return { files: count, checked, findings };
 }

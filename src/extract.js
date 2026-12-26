@@ -59,8 +59,8 @@ export function parseCommands(text) {
   return found.length || !rest ? found : parseCommands(rest);
 }
 
-const HISTORY = /\b(removed|deprecated|no longer|obsolete|legacy|formerly|renamed)\b|廃止|削除され|非推奨|使えなく|以前は/i;
-const IGNORE = /bestbefore-ignore/;
+export const HISTORY = /\b(removed|deprecated|no longer|obsolete|legacy|formerly|renamed)\b|廃止|削除され|非推奨|使えなく|以前は/i;
+export const IGNORE = /bestbefore-ignore/;
 
 // Yields { line, text } for every piece of a file that is meant to be a command.
 export function* snippets(content, kind) {

@@ -1,0 +1,293 @@
+{
+ "checkedAt": "2026-12-26",
+ "versions": [
+  "0.81.0",
+  "0.180.0"
+ ],
+ "removed": {
+  "approval_policy.reject": {
+   "last": "0.114.0",
+   "removedIn": "0.115.0"
+  },
+  "apps.*.disabled_reason": {
+   "last": "0.104.0",
+   "removedIn": "0.105.0"
+  },
+  "auto_review.experimental_policy_template": {
+   "last": "0.168.0",
+   "removedIn": "0.169.0"
+  },
+  "auto_review.extra_policy": {
+   "last": "0.168.0",
+   "removedIn": "0.169.0"
+  },
+  "commit_attribution": {
+   "last": "0.130.0",
+   "removedIn": "0.131.0"
+  },
+  "debug": {
+   "last": "0.147.0",
+   "removedIn": "0.148.0"
+  },
+  "debug.config_lockfile.allow_codex_version_mismatch": {
+   "last": "0.147.0",
+   "removedIn": "0.148.0"
+  },
+  "debug.config_lockfile.export_dir": {
+   "last": "0.147.0",
+   "removedIn": "0.148.0"
+  },
+  "debug.config_lockfile.load_path": {
+   "last": "0.147.0",
+   "removedIn": "0.148.0"
+  },
+  "debug.config_lockfile.save_fields_resolved_from_model_catalog": {
+   "last": "0.147.0",
+   "removedIn": "0.148.0"
+  },
+  "experimental_instructions_file": {
+   "last": "0.87.0",
+   "removedIn": "0.88.0"
+  },
+  "experimental_thread_config_endpoint": {
+   "last": "0.148.0",
+   "removedIn": "0.149.0"
+  },
+  "experimental_thread_store.endpoint": {
+   "last": "0.129.0",
+   "removedIn": "0.130.0"
+  },
+  "experimental_use_freeform_apply_patch": {
+   "last": "0.130.0",
+   "removedIn": "0.131.0"
+  },
+  "features.apps_mcp_gateway": {
+   "last": "0.114.0",
+   "removedIn": "0.115.0"
+  },
+  "features.auto_compaction": {
+   "last": "0.142.5",
+   "removedIn": "0.143.0"
+  },
+  "features.builtin_mcp": {
+   "last": "0.130.0",
+   "removedIn": "0.131.0"
+  },
+  "features.child_agents_md": {
+   "last": "0.141.0",
+   "removedIn": "0.142.0"
+  },
+  "features.current_time_reminder.reminder_interval_model_requests": {
+   "last": "0.142.5",
+   "removedIn": "0.143.0"
+  },
+  "features.exec_policy": {
+   "last": "0.98.0",
+   "removedIn": "0.99.0"
+  },
+  "features.experimental_use_freeform_apply_patch": {
+   "last": "0.130.0",
+   "removedIn": "0.131.0"
+  },
+  "features.general_analytics": {
+   "last": "0.125.0",
+   "removedIn": "0.126.0"
+  },
+  "features.hierarchical_agents": {
+   "last": "0.81.0",
+   "removedIn": "0.82.0"
+  },
+  "features.hosted_search_policy": {
+   "last": "0.172.0",
+   "removedIn": "0.173.0"
+  },
+  "features.include_apply_patch_tool": {
+   "last": "0.130.0",
+   "removedIn": "0.131.0"
+  },
+  "features.incremental_tools_legacy_gcp": {
+   "last": "0.179.0",
+   "removedIn": "0.180.0"
+  },
+  "features.powershell_utf8": {
+   "last": "0.116.0",
+   "removedIn": "0.117.0"
+  },
+  "features.remote_compaction": {
+   "last": "0.98.0",
+   "removedIn": "0.99.0"
+  },
+  "features.responses_websocket_response_processed": {
+   "last": "0.137.0",
+   "removedIn": "0.138.0"
+  },
+  "features.skill_approval": {
+   "last": "0.105.0",
+   "removedIn": "0.106.0"
+  },
+  "features.token_budget.mode": {
+   "last": "0.147.0",
+   "removedIn": "0.148.0"
+  },
+  "features.tui2": {
+   "last": "0.88.0",
+   "removedIn": "0.89.0"
+  },
+  "features.voice_transcription": {
+   "last": "0.117.0",
+   "removedIn": "0.118.0"
+  },
+  "mcp_servers.*.experimental_environment": {
+   "last": "0.133.0",
+   "removedIn": "0.134.0"
+  },
+  "memories.max_raw_memories_for_global": {
+   "last": "0.107.0",
+   "removedIn": "0.108.0"
+  },
+  "memories.phase_1_model": {
+   "last": "0.107.0",
+   "removedIn": "0.108.0"
+  },
+  "memories.phase_2_model": {
+   "last": "0.107.0",
+   "removedIn": "0.108.0"
+  },
+  "model_personality": {
+   "last": "0.93.0",
+   "removedIn": "0.94.0"
+  },
+  "model_supports_reasoning_summaries": {
+   "last": "0.144.6",
+   "removedIn": "0.145.0"
+  },
+  "permissions.network.admin_url": {
+   "last": "0.112.0",
+   "removedIn": "0.113.0"
+  },
+  "permissions.network.allow_local_binding": {
+   "last": "0.112.0",
+   "removedIn": "0.113.0"
+  },
+  "permissions.network.allow_unix_sockets": {
+   "last": "0.112.0",
+   "removedIn": "0.113.0"
+  },
+  "permissions.network.allow_upstream_proxy": {
+   "last": "0.112.0",
+   "removedIn": "0.113.0"
+  },
+  "permissions.network.allowed_domains": {
+   "last": "0.112.0",
+   "removedIn": "0.113.0"
+  },
+  "permissions.network.dangerously_allow_all_unix_sockets": {
+   "last": "0.112.0",
+   "removedIn": "0.113.0"
+  },
+  "permissions.network.dangerously_allow_non_loopback_admin": {
+   "last": "0.112.0",
+   "removedIn": "0.113.0"
+  },
+  "permissions.network.dangerously_allow_non_loopback_proxy": {
+   "last": "0.112.0",
+   "removedIn": "0.113.0"
+  },
+  "permissions.network.denied_domains": {
+   "last": "0.112.0",
+   "removedIn": "0.113.0"
+  },
+  "permissions.network.enable_socks5": {
+   "last": "0.112.0",
+   "removedIn": "0.113.0"
+  },
+  "permissions.network.enable_socks5_udp": {
+   "last": "0.112.0",
+   "removedIn": "0.113.0"
+  },
+  "permissions.network.enabled": {
+   "last": "0.112.0",
+   "removedIn": "0.113.0"
+  },
+  "permissions.network.mode": {
+   "last": "0.112.0",
+   "removedIn": "0.113.0"
+  },
+  "permissions.network.proxy_url": {
+   "last": "0.112.0",
+   "removedIn": "0.113.0"
+  },
+  "permissions.network.socks_url": {
+   "last": "0.112.0",
+   "removedIn": "0.113.0"
+  },
+  "realtime.architecture": {
+   "last": "0.141.0",
+   "removedIn": "0.142.0"
+  },
+  "tools.client_search_provider": {
+   "last": "0.172.0",
+   "removedIn": "0.173.0"
+  },
+  "tools.view_image": {
+   "last": "0.130.0",
+   "removedIn": "0.131.0"
+  },
+  "tui.experimental_mode": {
+   "last": "0.104.0",
+   "removedIn": "0.105.0"
+  },
+  "tui.scroll_events_per_tick": {
+   "last": "0.88.0",
+   "removedIn": "0.89.0"
+  },
+  "tui.scroll_invert": {
+   "last": "0.88.0",
+   "removedIn": "0.89.0"
+  },
+  "tui.scroll_mode": {
+   "last": "0.88.0",
+   "removedIn": "0.89.0"
+  },
+  "tui.scroll_trackpad_accel_events": {
+   "last": "0.88.0",
+   "removedIn": "0.89.0"
+  },
+  "tui.scroll_trackpad_accel_max": {
+   "last": "0.88.0",
+   "removedIn": "0.89.0"
+  },
+  "tui.scroll_trackpad_lines": {
+   "last": "0.88.0",
+   "removedIn": "0.89.0"
+  },
+  "tui.scroll_wheel_like_max_duration_ms": {
+   "last": "0.88.0",
+   "removedIn": "0.89.0"
+  },
+  "tui.scroll_wheel_lines": {
+   "last": "0.88.0",
+   "removedIn": "0.89.0"
+  },
+  "tui.scroll_wheel_tick_detect_max_ms": {
+   "last": "0.88.0",
+   "removedIn": "0.89.0"
+  },
+  "tui.whimsy": {
+   "last": "0.155.1",
+   "removedIn": "0.156.0"
+  },
+  "windows.sandbox_private_desktop": {
+   "last": "0.155.1",
+   "removedIn": "0.156.0"
+  },
+  "windows_wsl_setup_acknowledged": {
+   "last": "0.130.0",
+   "removedIn": "0.131.0"
+  },
+  "zsh_path": {
+   "last": "0.134.0",
+   "removedIn": "0.135.0"
+  }
+ }
+}

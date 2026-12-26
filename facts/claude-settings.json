@@ -1,0 +1,31 @@
+{
+ "checkedAt": "2026-12-26",
+ "source": "https://code.claude.com/docs/en/settings-reference",
+ "removed": {
+  "permissionExplainerEnabled": {
+   "removedIn": "2.1.257"
+  },
+  "taskOutputMaxChars": {
+   "removedIn": "2.1.277"
+  },
+  "teammateDefaultModel": {
+   "removedIn": "2.1.234"
+  },
+  "keybindingFlavor": {
+   "removedIn": "2.1.261"
+  },
+  "skipAutoPermissionPrompt": {
+   "removedIn": "2.1.353"
+  }
+ },
+ "deprecated": {
+  "includeCoAuthoredBy": {
+   "removedIn": "2.0.62",
+   "use": "attribution"
+  },
+  "voiceEnabled": {
+   "removedIn": "2.1.92",
+   "use": "voice.enabled"
+  }
+ }
+}

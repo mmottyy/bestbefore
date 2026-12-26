@@ -1,7 +1,7 @@
 {
   "name": "bestbefore",
   "version": "0.1.0",
-  "description": "Find commands in your AI instructions (AGENTS.md, CLAUDE.md, skills) that no longer work",
+  "description": "Find commands, settings and model names in your AI instructions (AGENTS.md, CLAUDE.md, skills) that no longer work",
   "type": "module",
   "bin": { "bestbefore": "bin/bestbefore.js" },
   "files": ["bin", "src", "facts"],

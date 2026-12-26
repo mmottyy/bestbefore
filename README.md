@@ -2,42 +2,56 @@
 
 [日本語](README.ja.md)
 
-Your AI instructions have a best-before date. `bestbefore` finds commands in `AGENTS.md`, `CLAUDE.md`, skills and docs that the current Codex or Claude Code no longer accepts.
+Your AI instructions have a best-before date. `bestbefore` finds commands, settings and model names in `AGENTS.md`, `CLAUDE.md`, skills and docs that Codex, Claude Code or the model API no longer accepts.
 
 ```output
 $ npx bestbefore
 ✗ skills/review/SKILL.md:21
     codex exec --full-auto -
-    codex exec --full-auto works in 0.146.0, rejected since 0.147.0
+    codex exec --full-auto: works in 0.146.0, rejected since 0.147.0
     use: --sandbox workspace-write
 
-1 out of date  (18 files, 7 codex/claude commands; facts checked 2026-12-26)
+! .github/workflows/review.yml:63
+    model: claude-opus-4-5-20251101
+    claude-opus-4-5-20251101: retires 2027-01-22 (Claude API)
+    use: claude-opus-5-6
+
+✗ 1 expired  ! 1 expiring or limited  (18 files, 7 commands and settings; facts checked 2026-12-26)
 ```
 
 No dependencies, no network, no AI, no API key.
 
-## Why not just read `--help`?
+## What counts as expired
 
-Because `--help` does not list every option. We install real versions of each CLI and ask its parser. An item is reported only if **an earlier version had it and a later version rejected it by name**. Anything else, including options we have never seen, is left alone.
+| | Reported when | Evidence |
+|---|---|---|
+| Options and subcommands | an earlier version had it and a later one rejects it by name | real CLI versions, asked one by one |
+| Codex settings | an earlier release documented it and the latest one rejects it | `config.schema.json` of every release, then `codex --strict-config` |
+| Claude Code settings | the official reference says it was removed or does nothing | [settings reference](https://code.claude.com/docs/en/settings-reference) |
+| Model names | the official retirement date has passed | [Claude](https://platform.claude.com/docs/en/about-claude/model-deprecations), [OpenAI](https://developers.openai.com/api/docs/deprecations), [Codex](https://learn.chatgpt.com/docs/models.md) |
 
-`facts/*.json` holds the result: which version last accepted an item, and the first tested version that rejected it. Versions in between may be untested, so the real change can be a little earlier than "rejected since".
+`!` means it still works, but retires soon, is deprecated, or is gone for some sign-ins only. Anything we do not know is left alone.
+
+Reading `--help` is not enough: it does not list every option. Versions between two tested ones may be untested, so a change can be a little earlier than "since".
 
 ## Use it
 
 ```sh
 npx bestbefore [path]             # default: current folder
 npx bestbefore --codex 0.146.0    # check against the version you use
+npx bestbefore --strict           # also fail on "!"
 npx bestbefore --json
 ```
 
-Exit code: `0` nothing found, `1` something is out of date, `2` usage error, so it works in CI as is.
+Exit code: `0` nothing expired, `1` something has expired, `2` usage error, so it works in CI as is.
 
 To keep a line on purpose, put `bestbefore-ignore` in a comment on it or on the line above. Lines that say "removed" or "deprecated" are skipped.
 
 ## What it does not do
 
-- It checks options and subcommands of `codex` and `claude` only. Not settings keys, model names, or prose.
-- It reads Markdown, shell scripts and YAML. Changelogs, `node_modules` and `fixtures` are skipped.
+- Model names are checked only where they are set (`model:`, `--model`), not in prose. Dates are those of the Claude and OpenAI APIs. Blocks that mention Bedrock, Vertex, Azure, OpenRouter or Kiro are skipped, because those follow their own schedules.
+- A retired model name may still be redirected by the tool that reads it. It is worth changing either way.
+- It reads Markdown, shell scripts, YAML, and the settings files under `.codex/` and `.claude/`. Changelogs, `node_modules` and `fixtures` are skipped.
 - It never runs anything found in your files, and never edits them.
 
 ## Update the facts
@@ -46,7 +60,10 @@ Install the versions to compare, one folder each (`versions/codex/0.180.0/node_m
 
 ```sh
 node scripts/probe.mjs codex versions/codex
+node scripts/probe-settings.mjs <clone of openai/codex> <codex binary>
 ```
+
+`facts/models.json` and `facts/claude-settings.json` are written by hand from the official pages above.
 
 Every probe ends in made-up options, so the CLI stops at argument parsing and does no work.
 

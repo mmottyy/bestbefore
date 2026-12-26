@@ -6,6 +6,15 @@
     }
   },
   "claude": {
-    "--mcp-debug": { "use": "--debug", "source": "claude 2.1.159 --help: [DEPRECATED. Use --debug instead]" }
+    "--mcp-debug": {
+      "use": "--debug",
+      "source": "claude 2.1.159 --help: [DEPRECATED. Use --debug instead]"
+    }
+  },
+  "codex-settings": {
+    "experimental_instructions_file": {
+      "use": "model_instructions_file",
+      "source": "schema of codex 0.87.0 has both; 0.180.0 accepts only model_instructions_file"
+    }
   }
 }
