@@ -47,6 +47,27 @@ Exit code: `0` nothing expired, `1` something has expired, `2` usage error, so i
 
 To keep a line on purpose, put `bestbefore-ignore` in a comment on it or on the line above. Lines that say "removed" or "deprecated" are skipped.
 
+## On GitHub
+
+```yaml
+# .github/workflows/bestbefore.yml
+name: bestbefore
+on:
+  pull_request:
+  schedule:
+    - cron: "23 22 * * 0" # models retire on a date, even when your files do not change
+permissions:
+  contents: read
+jobs:
+  bestbefore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: mmottyy/bestbefore@v0
+```
+
+Expired lines are marked in the pull request. Inputs: `path` (default `.`) and `strict` (`"true"` to also fail on `!`). Each run uses the newest facts from npm.
+
 ## What it does not do
 
 - Model names are checked only where they are set (`model:`, `--model`), not in prose. Dates are those of the Claude and OpenAI APIs. Blocks that mention Bedrock, Vertex, Azure, OpenRouter or Kiro are skipped, because those follow their own schedules.
