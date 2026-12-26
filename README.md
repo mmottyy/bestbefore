@@ -5,7 +5,7 @@
 Your AI instructions have a best-before date. `bestbefore` finds commands, settings and model names in `AGENTS.md`, `CLAUDE.md`, skills and docs that Codex, Claude Code or the model API no longer accepts.
 
 ```output
-$ npx bestbefore
+$ npx @mmottyy/bestbefore
 ✗ skills/review/SKILL.md:21
     codex exec --full-auto -
     codex exec --full-auto: works in 0.146.0, rejected since 0.147.0
@@ -37,10 +37,10 @@ Reading `--help` is not enough: it does not list every option. Versions between 
 ## Use it
 
 ```sh
-npx bestbefore [path]             # default: current folder
-npx bestbefore --codex 0.146.0    # check against the version you use
-npx bestbefore --strict           # also fail on "!"
-npx bestbefore --json
+npx @mmottyy/bestbefore [path]             # default: current folder
+npx @mmottyy/bestbefore --codex 0.146.0    # check against the version you use
+npx @mmottyy/bestbefore --strict           # also fail on "!"
+npx @mmottyy/bestbefore --json
 ```
 
 Exit code: `0` nothing expired, `1` something has expired, `2` usage error, so it works in CI as is.
