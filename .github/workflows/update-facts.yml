@@ -70,7 +70,8 @@ jobs:
           git add facts
           if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
           npm version patch --no-git-tag-version # merging this starts release.yml
-          git add package.json
+          node scripts/changelog.mjs "$(node -p 'require("./package.json").version')" "$RUNNER_TEMP/new/summary.md"
+          git add package.json CHANGELOG.md
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -C update-facts

@@ -92,6 +92,8 @@ Every Saturday morning (Japan time) a workflow installs each new release of Code
 
 To run it yourself: `node scripts/update-facts.mjs`. On GitHub, turn on Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
 
+See [CHANGELOG.md](CHANGELOG.md) for what changed in each version.
+
 ## License
 
 MIT
