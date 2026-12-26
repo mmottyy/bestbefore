@@ -28,7 +28,7 @@ export function judgeSetting(kind, key, target) {
   const own = (o) => Object.hasOwn(o, key) && compareVersions(target, o[key].removedIn) >= 0 && o[key];
   const gone = own(claudeSettings.removed), old = own(claudeSettings.deprecated);
   if (gone) return [{ kind, item: key, level: "expired", why: `setting has no effect since claude ${gone.removedIn}`, source: claudeSettings.source }];
-  return old ? [{ kind, item: key, level: "soon", why: `setting deprecated since claude ${old.removedIn}, still read`, use: old.use, source: claudeSettings.source }] : [];
+  return old ? [{ kind, item: key, level: "soon", why: `setting deprecated (claude ${old.removedIn}), still read`, use: old.use, source: claudeSettings.source }] : [];
 }
 
 const SKIP_DIRS = new Set([".git", "node_modules", "vendor", "dist", "build", "coverage", "fixtures", "__fixtures__"]);

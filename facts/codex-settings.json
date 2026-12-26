@@ -4,6 +4,18 @@
   "0.81.0",
   "0.180.0"
  ],
+ "aliases": [
+  "agents.job_max_runtime_seconds",
+  "agents.max_threads",
+  "experimental_thread_store_endpoint",
+  "features.artifact",
+  "js_repl_node_module_dirs",
+  "js_repl_node_path",
+  "mcp_servers.*.bearer_token",
+  "memories.no_memories_if_mcp_or_web_search",
+  "permissions.network",
+  "realtime.voice"
+ ],
  "removed": {
   "approval_policy.reject": {
    "last": "0.114.0",
@@ -104,10 +116,6 @@
   "features.include_apply_patch_tool": {
    "last": "0.130.0",
    "removedIn": "0.131.0"
-  },
-  "features.incremental_tools_legacy_gcp": {
-   "last": "0.179.0",
-   "removedIn": "0.180.0"
   },
   "features.powershell_utf8": {
    "last": "0.116.0",
@@ -288,6 +296,10 @@
   "zsh_path": {
    "last": "0.134.0",
    "removedIn": "0.135.0"
+  },
+  "features.incremental_tools_legacy_gcp": {
+   "last": "0.179.0",
+   "removedIn": "0.180.0"
   }
  }
 }

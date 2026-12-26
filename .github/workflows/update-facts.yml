@@ -1,0 +1,81 @@
+name: Update facts
+
+on:
+  schedule:
+    - cron: "17 21 * * 5" # Saturday 06:17 in Japan
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: update-facts
+
+jobs:
+  # Runs newly released programs, so it gets no write access and no secrets.
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node scripts/update-facts.mjs "$RUNNER_TEMP/summary.md"
+      - run: mkdir out && cp -r facts out/facts && cp "$RUNNER_TEMP/summary.md" out/summary.md
+      - uses: actions/upload-artifact@v7
+        with:
+          name: facts
+          path: out
+          retention-days: 7
+
+  # Never runs anything from the job above. It only takes checked JSON files.
+  pull-request:
+    needs: probe
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v8
+        with:
+          name: facts
+          path: ${{ runner.temp }}/new
+      - name: Take the facts and check them
+        run: |
+          rm -r facts && cp -r "$RUNNER_TEMP/new/facts" facts
+          node scripts/check-facts.mjs
+          npm test
+      - name: gitleaks
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/gitleaks.tar.gz" "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" dir facts --redact --no-banner
+      - name: Open or update the pull request
+        run: |
+          git add facts
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C update-facts
+          git commit -qm "Update facts"
+          git push --force origin update-facts
+          if [ -n "$(gh pr list --head update-facts --state open --json number --jq '.[].number')" ]; then
+            gh pr edit update-facts --body-file "$RUNNER_TEMP/new/summary.md"
+          else
+            gh pr create --base "${{ github.event.repository.default_branch }}" --head update-facts --title "Update facts" --body-file "$RUNNER_TEMP/new/summary.md"
+          fi

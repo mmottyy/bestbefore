@@ -1,6 +1,5 @@
 {
  "tool": "codex",
- "checkedAt": "2026-12-26",
  "versions": [
   "0.42.0",
   "0.53.0",
@@ -32,7 +31,11 @@
   "0.174.0",
   "0.175.0",
   "0.176.0",
+  "0.176.1",
   "0.177.0",
+  "0.177.1",
+  "0.177.3",
+  "0.177.4",
   "0.178.0",
   "0.179.0",
   "0.180.0"
@@ -263,7 +266,8 @@
   "marketplace add": {
    "first": "0.121.0",
    "last": "0.121.0",
-   "status": "unknown"
+   "status": "removed",
+   "removedIn": "0.122.0"
   },
   "mcp": {
    "first": "0.42.0",
@@ -865,22 +869,22 @@
   },
   "apply": {
    "--config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.42.0",
     "last": "0.174.0"
    },
    "--disable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.174.0"
    },
    "--enable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.174.0"
    },
    "--help": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.42.0",
     "last": "0.174.0"
    }
@@ -984,182 +988,182 @@
   },
   "cloud": {
    "--config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.174.0"
    },
    "--disable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.174.0"
    },
    "--enable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.174.0"
    },
    "--help": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.174.0"
    },
    "--version": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.174.0"
    }
   },
   "cloud apply": {
    "--attempt": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.77.0",
     "last": "0.174.0"
    },
    "--config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.77.0",
     "last": "0.174.0"
    },
    "--disable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.77.0",
     "last": "0.174.0"
    },
    "--enable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.77.0",
     "last": "0.174.0"
    },
    "--help": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.77.0",
     "last": "0.174.0"
    }
   },
   "cloud diff": {
    "--attempt": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.77.0",
     "last": "0.174.0"
    },
    "--config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.77.0",
     "last": "0.174.0"
    },
    "--disable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.77.0",
     "last": "0.174.0"
    },
    "--enable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.77.0",
     "last": "0.174.0"
    },
    "--help": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.77.0",
     "last": "0.174.0"
    }
   },
   "cloud exec": {
    "--attempts": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.174.0"
    },
    "--branch": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.77.0",
     "last": "0.174.0"
    },
    "--config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.174.0"
    },
    "--disable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.174.0"
    },
    "--enable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.174.0"
    },
    "--env": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.174.0"
    },
    "--help": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.174.0"
    }
   },
   "cloud list": {
    "--config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.93.0",
     "last": "0.174.0"
    },
    "--cursor": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.93.0",
     "last": "0.174.0"
    },
    "--disable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.93.0",
     "last": "0.174.0"
    },
    "--enable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.93.0",
     "last": "0.174.0"
    },
    "--env": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.93.0",
     "last": "0.174.0"
    },
    "--help": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.93.0",
     "last": "0.174.0"
    },
    "--json": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.93.0",
     "last": "0.174.0"
    },
    "--limit": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.93.0",
     "last": "0.174.0"
    }
   },
   "cloud status": {
    "--config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.77.0",
     "last": "0.174.0"
    },
    "--disable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.77.0",
     "last": "0.174.0"
    },
    "--enable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.77.0",
     "last": "0.174.0"
    },
    "--help": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.77.0",
     "last": "0.174.0"
    }
@@ -1232,86 +1236,86 @@
   },
   "debug landlock": {
    "--config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.42.0",
     "last": "0.93.0"
    },
    "--disable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.93.0"
    },
    "--enable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.93.0"
    },
    "--full-auto": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.42.0",
     "last": "0.93.0"
    },
    "--help": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.42.0",
     "last": "0.93.0"
    }
   },
   "debug linux": {
    "--config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.93.0"
    },
    "--disable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.93.0"
    },
    "--enable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.93.0"
    },
    "--full-auto": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.93.0"
    },
    "--help": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.93.0"
    }
   },
   "debug macos": {
    "--config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.93.0"
    },
    "--disable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.93.0"
    },
    "--enable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.93.0"
    },
    "--full-auto": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.93.0"
    },
    "--help": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.93.0"
    },
    "--log-denials": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.63.0",
     "last": "0.93.0"
    }
@@ -1372,59 +1376,59 @@
   },
   "debug seatbelt": {
    "--config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.42.0",
     "last": "0.93.0"
    },
    "--disable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.93.0"
    },
    "--enable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.93.0"
    },
    "--full-auto": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.42.0",
     "last": "0.93.0"
    },
    "--help": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.42.0",
     "last": "0.93.0"
    },
    "--log-denials": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.63.0",
     "last": "0.93.0"
    }
   },
   "debug windows": {
    "--config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.93.0"
    },
    "--disable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.93.0"
    },
    "--enable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.93.0"
    },
    "--full-auto": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.93.0"
    },
    "--help": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.93.0"
    }
@@ -2915,54 +2919,54 @@
   },
   "marketplace": {
    "--config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.121.0",
     "last": "0.121.0"
    },
    "--disable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.121.0",
     "last": "0.121.0"
    },
    "--enable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.121.0",
     "last": "0.121.0"
    },
    "--help": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.121.0",
     "last": "0.121.0"
    }
   },
   "marketplace add": {
    "--config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.121.0",
     "last": "0.121.0"
    },
    "--disable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.121.0",
     "last": "0.121.0"
    },
    "--enable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.121.0",
     "last": "0.121.0"
    },
    "--help": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.121.0",
     "last": "0.121.0"
    },
    "--ref": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.121.0",
     "last": "0.121.0"
    },
    "--sparse": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.121.0",
     "last": "0.121.0"
    }
@@ -3183,39 +3187,39 @@
   },
   "mcp serve": {
    "--config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.42.0",
     "last": "0.42.0"
    },
    "--help": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.42.0",
     "last": "0.42.0"
    }
   },
   "mcp-server": {
    "--config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.151.0"
    },
    "--disable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.151.0"
    },
    "--enable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.151.0"
    },
    "--help": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.151.0"
    },
    "--strict-config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.135.0",
     "last": "0.151.0"
    }
@@ -3441,12 +3445,12 @@
   },
   "proto": {
    "--config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.42.0",
     "last": "0.42.0"
    },
    "--help": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.42.0",
     "last": "0.42.0"
    }
@@ -3980,188 +3984,192 @@
   },
   "sandbox landlock": {
    "--cd": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.128.0",
     "last": "0.128.0"
    },
    "--config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.128.0"
    },
    "--disable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.128.0"
    },
    "--enable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.128.0"
    },
    "--full-auto": {
-    "status": "command-gone",
+    "status": "removed",
     "first": "0.53.0",
-    "last": "0.125.0"
+    "last": "0.125.0",
+    "removedIn": "0.128.0"
    },
    "--help": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.128.0"
    },
    "--include-managed-config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.128.0",
     "last": "0.128.0"
    },
    "--permissions-profile": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.128.0",
     "last": "0.128.0"
    }
   },
   "sandbox linux": {
    "--cd": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.128.0",
     "last": "0.128.0"
    },
    "--config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.128.0"
    },
    "--disable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.128.0"
    },
    "--enable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.128.0"
    },
    "--full-auto": {
-    "status": "command-gone",
+    "status": "removed",
     "first": "0.53.0",
-    "last": "0.125.0"
+    "last": "0.125.0",
+    "removedIn": "0.128.0"
    },
    "--help": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.128.0"
    },
    "--include-managed-config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.128.0",
     "last": "0.128.0"
    },
    "--permissions-profile": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.128.0",
     "last": "0.128.0"
    }
   },
   "sandbox macos": {
    "--allow-unix-socket": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.121.0",
     "last": "0.128.0"
    },
    "--cd": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.128.0",
     "last": "0.128.0"
    },
    "--config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.128.0"
    },
    "--disable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.128.0"
    },
    "--enable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.128.0"
    },
    "--full-auto": {
-    "status": "command-gone",
+    "status": "removed",
     "first": "0.53.0",
-    "last": "0.125.0"
+    "last": "0.125.0",
+    "removedIn": "0.128.0"
    },
    "--help": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.128.0"
    },
    "--include-managed-config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.128.0",
     "last": "0.128.0"
    },
    "--log-denials": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.63.0",
     "last": "0.128.0"
    },
    "--permissions-profile": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.128.0",
     "last": "0.128.0"
    }
   },
   "sandbox seatbelt": {
    "--allow-unix-socket": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.121.0",
     "last": "0.128.0"
    },
    "--cd": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.128.0",
     "last": "0.128.0"
    },
    "--config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.128.0"
    },
    "--disable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.128.0"
    },
    "--enable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.128.0"
    },
    "--full-auto": {
-    "status": "command-gone",
+    "status": "removed",
     "first": "0.53.0",
-    "last": "0.125.0"
+    "last": "0.125.0",
+    "removedIn": "0.128.0"
    },
    "--help": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.128.0"
    },
    "--include-managed-config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.128.0",
     "last": "0.128.0"
    },
    "--log-denials": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.63.0",
     "last": "0.128.0"
    },
    "--permissions-profile": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.128.0",
     "last": "0.128.0"
    }
@@ -4190,42 +4198,43 @@
   },
   "sandbox windows": {
    "--cd": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.128.0",
     "last": "0.128.0"
    },
    "--config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.128.0"
    },
    "--disable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.128.0"
    },
    "--enable": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.128.0"
    },
    "--full-auto": {
-    "status": "command-gone",
+    "status": "removed",
     "first": "0.53.0",
-    "last": "0.125.0"
+    "last": "0.125.0",
+    "removedIn": "0.128.0"
    },
    "--help": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.53.0",
     "last": "0.128.0"
    },
    "--include-managed-config": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.128.0",
     "last": "0.128.0"
    },
    "--permissions-profile": {
-    "status": "command-gone",
+    "status": "supported",
     "first": "0.128.0",
     "last": "0.128.0"
    }
@@ -4349,5 +4358,6 @@
     "last": "0.180.0"
    }
   }
- }
+ },
+ "checkedAt": "2026-12-26"
 }

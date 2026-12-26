@@ -54,18 +54,15 @@ To keep a line on purpose, put `bestbefore-ignore` in a comment on it or on the 
 - It reads Markdown, shell scripts, YAML, and the settings files under `.codex/` and `.claude/`. Changelogs, `node_modules` and `fixtures` are skipped.
 - It never runs anything found in your files, and never edits them.
 
-## Update the facts
+## How the facts stay fresh
 
-Install the versions to compare, one folder each (`versions/codex/0.180.0/node_modules/...`), then:
+Every Saturday morning (Japan time) a workflow installs each new release of Codex and Claude Code, asks it what it still accepts, reads the official retirement pages, and opens a pull request with what changed. A person merges it.
 
-```sh
-node scripts/probe.mjs codex versions/codex
-node scripts/probe-settings.mjs <clone of openai/codex> <codex binary>
-```
+- The job that runs new releases has no write access. A second job takes only the JSON files, checks them, and opens the pull request.
+- If a page or a help screen changes its format, the update stops or warns. It never deletes facts it could not read.
+- `facts/notes.json` (replacements) and the Codex sign-in dates in `facts/models.json` are kept by hand.
 
-`facts/models.json` and `facts/claude-settings.json` are written by hand from the official pages above.
-
-Every probe ends in made-up options, so the CLI stops at argument parsing and does no work.
+To run it yourself: `node scripts/update-facts.mjs`. On GitHub, turn on Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
 
 ## License
 
