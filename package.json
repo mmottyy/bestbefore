@@ -3,10 +3,33 @@
   "version": "0.1.0",
   "description": "Find commands, settings and model names in your AI instructions (AGENTS.md, CLAUDE.md, skills) that no longer work",
   "type": "module",
-  "bin": { "bestbefore": "bin/bestbefore.js" },
-  "files": ["bin", "src", "facts"],
-  "scripts": { "test": "node --test" },
-  "engines": { "node": ">=20" },
-  "keywords": ["agents-md", "claude-md", "skills", "codex", "claude-code", "lint"],
-  "license": "MIT"
+  "bin": {
+    "bestbefore": "bin/bestbefore.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "facts"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "agents-md",
+    "claude-md",
+    "skills",
+    "codex",
+    "claude-code",
+    "lint"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mmottyy/bestbefore.git"
+  },
+  "homepage": "https://github.com/mmottyy/bestbefore#readme",
+  "bugs": "https://github.com/mmottyy/bestbefore/issues"
 }
