@@ -40,12 +40,19 @@ Reading `--help` is not enough: it does not list every option. Versions between 
 npx @mmottyy/bestbefore [path]             # default: current folder
 npx @mmottyy/bestbefore --codex 0.146.0    # check against the version you use
 npx @mmottyy/bestbefore --strict           # also fail on "!"
+npx @mmottyy/bestbefore --fix              # replace what is safe to replace
 npx @mmottyy/bestbefore --json
 ```
 
 Exit code: `0` nothing expired, `1` something has expired, `2` usage error, so it works in CI as is.
 
 To keep a line on purpose, put `bestbefore-ignore` in a comment on it or on the line above. Lines that say "removed" or "deprecated" are skipped.
+
+## Fix
+
+`--fix` edits the files in place, then reports what is left. It changes only lines it can change without guessing: a retired model name to the officially recommended one, or an option to its exact replacement. A line stays as it is when the old text appears more often than expected, or when the new option would clash with the arguments around it.
+
+Read the diff before you commit. A newer model can behave and cost differently, and may reject parameters the old one accepted.
 
 ## On GitHub
 
@@ -73,7 +80,7 @@ Expired lines are marked in the pull request. Inputs: `path` (default `.`) and `
 - Model names are checked only where they are set (`model:`, `--model`), not in prose. Dates are those of the Claude and OpenAI APIs. Blocks that mention Bedrock, Vertex, Azure, OpenRouter or Kiro are skipped, because those follow their own schedules.
 - A retired model name may still be redirected by the tool that reads it. It is worth changing either way.
 - It reads Markdown, shell scripts, YAML, and the settings files under `.codex/` and `.claude/`. Changelogs, `node_modules` and `fixtures` are skipped.
-- It never runs anything found in your files, and never edits them.
+- It never runs anything found in your files, and edits them only with `--fix`.
 
 ## How the facts stay fresh
 
