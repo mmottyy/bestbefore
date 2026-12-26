@@ -13,6 +13,27 @@ npx @mmottyy/bestbefore --json
 
 依存パッケージ、通信、AI、APIキーは使いません。終了コードは、期限切れなしが `0`、ありが `1`、使い方の誤りが `2` です。
 
+## GitHub で自動で調べる
+
+```yaml
+# .github/workflows/bestbefore.yml
+name: bestbefore
+on:
+  pull_request:
+  schedule:
+    - cron: "23 22 * * 0" # モデルの終了は日付で来るので、変更がなくても週に1回調べる
+permissions:
+  contents: read
+jobs:
+  bestbefore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: mmottyy/bestbefore@v0
+```
+
+期限切れの行には、PR の画面で印が付きます。`path`（調べる場所）と `strict`（`"true"` で「!」も失敗にする）を指定できます。事実データは、毎回 npm の最新を使います。
+
 ## 判定のしかた
 
 | 対象 | 期限切れとする条件 |

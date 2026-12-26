@@ -1,0 +1,27 @@
+name: bestbefore
+description: Find commands, settings and model names in your AI instructions that no longer work
+author: mmottyy
+branding:
+  icon: calendar
+  color: orange
+inputs:
+  path:
+    description: Folder or file to scan
+    default: .
+  strict:
+    description: Set to "true" to also fail on things that end soon
+    default: "false"
+runs:
+  using: composite
+  steps:
+    # Facts are inside the package, so take the newest 0.2.x instead of the copy at this tag.
+    - shell: bash
+      env:
+        SCAN_PATH: ${{ inputs.path }}
+        STRICT: ${{ inputs.strict }}
+      run: |
+        target=$(cd "$GITHUB_WORKSPACE" && realpath -- "$SCAN_PATH")
+        args=(--github)
+        if [ "$STRICT" = "true" ]; then args+=(--strict); fi
+        cd "$RUNNER_TEMP"
+        npx --yes "@mmottyy/bestbefore@^0.2.0" "${args[@]}" -- "$target"

@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-import { existsSync } from "node:fs";
+import { existsSync, statSync } from "node:fs";
+import { join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { facts, scan } from "../src/check.js";
 
@@ -8,6 +9,7 @@ const HELP = `bestbefore - find commands, settings and model names in your AI in
   npx @mmottyy/bestbefore [path]        scan a folder or file (default: .)
 
   --json                       machine-readable output
+  --github                     also mark the lines in a GitHub pull request
   --strict                     also fail on "!" (retires soon, or only partly gone)
   --codex <version>            check against this Codex version (default: ${facts.codex.versions.at(-1)})
   --claude <version>           check against this Claude Code version (default: ${facts.claude.versions.at(-1)})
@@ -18,7 +20,7 @@ Skip a line with a "bestbefore-ignore" comment on it or on the line above.`;
 
 let options;
 try {
-  options = parseArgs({ allowPositionals: true, options: { json: { type: "boolean" }, strict: { type: "boolean" }, help: { type: "boolean", short: "h" }, codex: { type: "string" }, claude: { type: "string" } } });
+  options = parseArgs({ allowPositionals: true, options: { json: { type: "boolean" }, github: { type: "boolean" }, strict: { type: "boolean" }, help: { type: "boolean", short: "h" }, codex: { type: "string" }, claude: { type: "string" } } });
   const { values: v, positionals: p } = options;
   for (const t of ["codex", "claude"]) if (v[t] !== undefined && !/^\d+\.\d+\.\d+$/.test(v[t])) throw new Error(`--${t} needs a version such as ${facts[t].versions.at(-1)}`);
   if (p.length > 1) throw new Error("pass one path");
@@ -40,5 +42,15 @@ else {
     console.log(`${f.level === "expired" ? "✗" : "!"} ${clean(f.file)}:${f.line}\n    ${text.length > 110 ? `${text.slice(0, 107)}...` : text}\n    ${clean(f.item)}: ${f.why}${f.use ? `\n    use: ${f.use}` : ""}\n`);
   }
   console.log(`✗ ${expired} expired  ! ${result.findings.length - expired} expiring or limited  (${result.files} files, ${result.checked} commands and settings; facts checked ${facts.codex.checkedAt})`);
+}
+if (values.github && !values.json) {
+  // file names come from the scanned repository, so escape what would start a new workflow command
+  const data = (s) => s.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
+  const property = (s) => data(s).replace(/:/g, "%3A").replace(/,/g, "%2C");
+  const root = process.env.GITHUB_WORKSPACE ?? process.cwd(), base = resolve(positionals[0] ?? ".");
+  for (const f of result.findings) {
+    const file = relative(root, statSync(base).isFile() ? base : join(base, f.file));
+    console.log(`::${f.level === "expired" ? "error" : "warning"} file=${property(file)},line=${f.line},title=bestbefore::${data(`${f.item}: ${f.why}${f.use ? `. Use: ${f.use}` : ""}`)}`);
+  }
 }
 process.exitCode = expired || (values.strict && result.findings.length) ? 1 : 0;

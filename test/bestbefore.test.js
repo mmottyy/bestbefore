@@ -88,6 +88,11 @@ test("command line: exit codes, JSON, and no terminal escapes from scanned files
     assert.ok(!bad.stdout.includes("\x1b"));
     assert.equal(JSON.parse(run(dir, "--json").stdout).findings[0].line, 1);
     assert.equal(run(dir, "--codex", "0.146.0").status, 0);
+    writeFileSync(join(dir, "a,b%.md"), "`codex exec --full-auto`\n");
+    const marks = spawnSync(process.execPath, [bin, "--github", dir], { encoding: "utf8", env: { ...process.env, GITHUB_WORKSPACE: dir } }).stdout.split("\n").filter((l) => l.startsWith("::"));
+    assert.equal(marks.length, 2);
+    assert.ok(marks.some((l) => l.startsWith("::error file=a%2Cb%25.md,line=1,title=bestbefore::codex exec --full-auto: ")));
+    rmSync(join(dir, "a,b%.md"));
     writeFileSync(join(dir, "AGENTS.md"), "```json\n\"includeCoAuthoredBy\": false // .claude/settings.json\n```\n");
     assert.equal(run(dir).status, 0);
     assert.equal(run(dir, "--strict").status, 1);
