@@ -5,10 +5,10 @@
 AIへの指示書にも、賞味期限があります。`bestbefore` は、`AGENTS.md`・`CLAUDE.md`・スキル・手順書に書かれたコマンド、設定キー、モデル名のうち、もう使えないものを見つけます。
 
 ```sh
-npx bestbefore [場所]             # 省略すると今のフォルダ
-npx bestbefore --codex 0.146.0    # 使っている版に合わせて調べる
-npx bestbefore --strict           # 「!」も失敗として扱う
-npx bestbefore --json
+npx @mmottyy/bestbefore [場所]             # 省略すると今のフォルダ
+npx @mmottyy/bestbefore --codex 0.146.0    # 使っている版に合わせて調べる
+npx @mmottyy/bestbefore --strict           # 「!」も失敗として扱う
+npx @mmottyy/bestbefore --json
 ```
 
 依存パッケージ、通信、AI、APIキーは使いません。終了コードは、期限切れなしが `0`、ありが `1`、使い方の誤りが `2` です。

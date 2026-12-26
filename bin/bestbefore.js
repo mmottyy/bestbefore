@@ -5,7 +5,7 @@ import { facts, scan } from "../src/check.js";
 
 const HELP = `bestbefore - find commands, settings and model names in your AI instructions that are past their date
 
-  npx bestbefore [path]        scan a folder or file (default: .)
+  npx @mmottyy/bestbefore [path]        scan a folder or file (default: .)
 
   --json                       machine-readable output
   --strict                     also fail on "!" (retires soon, or only partly gone)
