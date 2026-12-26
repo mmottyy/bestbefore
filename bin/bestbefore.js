@@ -3,11 +3,14 @@ import { existsSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { facts, scan } from "../src/check.js";
+import { applyFixes } from "../src/fix.js";
 
 const HELP = `bestbefore - find commands, settings and model names in your AI instructions that are past their date
 
   npx @mmottyy/bestbefore [path]        scan a folder or file (default: .)
 
+  --fix                        replace what has a safe replacement, then show what is left
+                               (with --strict, also what ends soon)
   --json                       machine-readable output
   --github                     also mark the lines in a GitHub pull request
   --strict                     also fail on "!" (retires soon, or only partly gone)
@@ -20,7 +23,7 @@ Skip a line with a "bestbefore-ignore" comment on it or on the line above.`;
 
 let options;
 try {
-  options = parseArgs({ allowPositionals: true, options: { json: { type: "boolean" }, github: { type: "boolean" }, strict: { type: "boolean" }, help: { type: "boolean", short: "h" }, codex: { type: "string" }, claude: { type: "string" } } });
+  options = parseArgs({ allowPositionals: true, options: { fix: { type: "boolean" }, json: { type: "boolean" }, github: { type: "boolean" }, strict: { type: "boolean" }, help: { type: "boolean", short: "h" }, codex: { type: "string" }, claude: { type: "string" } } });
   const { values: v, positionals: p } = options;
   for (const t of ["codex", "claude"]) if (v[t] !== undefined && !/^\d+\.\d+\.\d+$/.test(v[t])) throw new Error(`--${t} needs a version such as ${facts[t].versions.at(-1)}`);
   if (p.length > 1) throw new Error("pass one path");
@@ -32,11 +35,19 @@ try {
 const { values, positionals } = options;
 if (values.help) { console.log(HELP); process.exit(0); }
 
-const result = scan(positionals[0] ?? ".", { codex: values.codex, claude: values.claude });
+const check = () => scan(positionals[0] ?? ".", { codex: values.codex, claude: values.claude });
+let result = check();
+if (values.fix) {
+  const fixed = applyFixes(positionals[0] ?? ".", result.findings.filter((f) => f.level === "expired" || values.strict));
+  if (fixed.length) result = check();
+  result.fixed = fixed;
+}
 const expired = result.findings.filter((f) => f.level === "expired").length;
 if (values.json) console.log(JSON.stringify(result, null, 2));
 else {
   const clean = (s) => s.replace(/[\x00-\x1f\x7f-\x9f]/g, " "); // scanned files are untrusted
+  for (const f of result.fixed ?? []) console.log(`fixed ${clean(f.file)}:${f.line}  ${clean(f.fix.from)} -> ${f.fix.to}`);
+  if (result.fixed?.length) console.log(`\n${result.fixed.length} fixed. Read the diff before you commit: a newer model can behave, cost and accept parameters differently.\n`);
   for (const f of result.findings) {
     const text = clean(f.text);
     console.log(`${f.level === "expired" ? "✗" : "!"} ${clean(f.file)}:${f.line}\n    ${text.length > 110 ? `${text.slice(0, 107)}...` : text}\n    ${clean(f.item)}: ${f.why}${f.use ? `\n    use: ${f.use}` : ""}\n`);

@@ -16,14 +16,19 @@ export function judgeModel(id, today, inCodex = false) {
   if (!m || (m.partial && !inCodex)) return []; // only a problem for Codex itself
   const past = m.date <= today;
   const why = past ? `retired ${m.date}` : `retires ${m.date}`;
-  return [{ kind: "model", item: id, level: past && !m.partial ? "expired" : "soon", why: `${why} (${m.where}${m.partial ? `; ${m.partial}` : ""})`, use: m.use, source: m.source }];
+  let use = m.use;
+  for (const seen = new Set([id]); models[use]?.use && models[use].date <= today && !seen.has(use); use = models[use].use) seen.add(use); // the replacement may have retired too
+  const fix = use && !m.partial && !(models[use]?.date <= today) ? { from: id, to: use } : undefined;
+  return [{ kind: "model", item: id, level: past && !m.partial ? "expired" : "soon", why: `${why} (${m.where}${m.partial ? `; ${m.partial}` : ""})`, use, fix, source: m.source }];
 }
+
+const renamed = (from, use) => (use ? { use, fix: { from, to: use } } : {});
 
 export function judgeSetting(kind, key, target) {
   if (kind === "codex-setting") {
     const plain = key.replace(/^profiles\.[^.]+\./, "");
     const f = codexSettings.find((c) => c.match.test(plain));
-    return f && compareVersions(target, f.removedIn) >= 0 ? [{ kind, item: key, level: "expired", why: `setting known up to codex ${f.last}, unknown since ${f.removedIn}`, use: notes["codex-settings"]?.[plain]?.use }] : [];
+    return f && compareVersions(target, f.removedIn) >= 0 ? [{ kind, item: key, level: "expired", why: `setting known up to codex ${f.last}, unknown since ${f.removedIn}`, ...renamed(plain, notes["codex-settings"]?.[plain]?.use) }] : [];
   }
   const own = (o) => Object.hasOwn(o, key) && compareVersions(target, o[key].removedIn) >= 0 && o[key];
   const gone = own(claudeSettings.removed), old = own(claudeSettings.deprecated);
@@ -45,7 +50,18 @@ export function* files(root) {
   }
 }
 
-const expired = (tool, path, item, { last, removedIn }) => ({ kind: "command", item: [tool, path, item].filter(Boolean).join(" "), level: "expired", why: `works in ${last}, rejected since ${removedIn}`, ...notes[tool]?.[item] });
+const expired = (tool, path, item, { last, removedIn }) => ({ kind: "command", item: [tool, path, item].filter(Boolean).join(" "), level: "expired", why: `works in ${last}, rejected since ${removedIn}`, use: notes[tool]?.[item]?.use });
+
+// Only where the new option means the same with the arguments around it.
+function optionFix(tool, path, flag, args, i) {
+  const has = (...names) => args.some((a) => !a.quoted && names.includes(a.value.split("=")[0]));
+  if (args[i].value !== flag) return undefined;
+  // outside exec it also set the approval policy
+  if (tool === "codex" && path === "exec" && flag === "--full-auto" && !has("--sandbox", "-s", "--dangerously-bypass-approvals-and-sandbox")) return { from: flag, to: notes.codex[flag].use };
+  // --debug takes an optional value, so it would swallow a following prompt
+  if (tool === "claude" && flag === "--mcp-debug" && (!args[i + 1] || (!args[i + 1].quoted && args[i + 1].value.startsWith("-")))) return { from: flag, to: notes.claude[flag].use };
+  return undefined;
+}
 const removedBy = (fact, target) => fact?.status === "removed" && compareVersions(target, fact.removedIn) >= 0;
 
 const MODEL_FLAGS = new Set(["--model", "--fallback-model", "-m"]);
@@ -70,11 +86,11 @@ function judgeOptions({ tool, args }, target) {
   const { commands, flags } = facts[tool];
   const found = [];
   let path = "", previousWasFlag = false, open = true;
-  for (const { value, quoted } of args) {
+  for (const [i, { value, quoted }] of args.entries()) {
     const flag = quoted ? null : value.match(/^(--[a-zA-Z][\w-]*)(=.*)?$/);
     if (flag) {
       const fact = flags[path]?.[flag[1]];
-      if (removedBy(fact, target)) found.push(expired(tool, path, flag[1], fact));
+      if (removedBy(fact, target)) found.push({ ...expired(tool, path, flag[1], fact), fix: optionFix(tool, path, flag[1], args, i) });
       previousWasFlag = !flag[2];
       continue;
     }

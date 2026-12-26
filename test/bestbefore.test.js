@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -73,6 +73,37 @@ test("settings: unknown to the current tool, aliases left alone", () => {
   assert.deepEqual(inFile("a.md", "Other tool:\n```toml\n[tools]\nview_image = true\n```"), []);
   assert.deepEqual(inFile(".claude/settings.json", '{\n "taskOutputMaxChars": 1,\n "includeCoAuthoredBy": false\n}'), ["2 expired taskOutputMaxChars", "3 soon includeCoAuthoredBy"]);
   assert.deepEqual(items("codex exec -c tools.view_image=true hi"), ["tools.view_image"]);
+});
+
+test("--fix changes only what is safe, and leaves the rest of the file alone", () => {
+  const dir = mkdtempSync(join(tmpdir(), "bb-"));
+  const bin = fileURLToPath(new URL("../bin/bestbefore.js", import.meta.url));
+  const run = (...args) => spawnSync(process.execPath, [bin, dir, ...args], { encoding: "utf8" });
+  const file = join(dir, "AGENTS.md");
+  const fix = (text, ...args) => { writeFileSync(file, text); run("--fix", ...args); return readFileSync(file, "utf8"); };
+  try {
+    for (const [before, after] of [
+      ["`codex exec --full-auto hi`\r\nkeep  \r\n", "`codex exec --sandbox workspace-write hi`\r\nkeep  \r\n"],
+      ["```sh\ncodex exec \\\n  --full-auto \\\n  -m o3 hi\n```", "```sh\ncodex exec \\\n  --sandbox workspace-write \\\n  -m gpt-6.2-sol hi\n```"],
+      ["`codex exec --full-auto a` or `codex exec --full-auto b`", "`codex exec --sandbox workspace-write a` or `codex exec --sandbox workspace-write b`"],
+      ["---\nmodel: claude-sonnet-4-5\n---\nclaude-sonnet-4-5 was here", "---\nmodel: claude-sonnet-5-6\n---\nclaude-sonnet-4-5 was here"],
+      ["`claude --mcp-debug`", "`claude --debug`"],
+      ["```yaml\nmodel: o1-preview\n```", "```yaml\nmodel: gpt-6.2-sol\n```"], // its listed replacement has retired too
+    ]) assert.equal(fix(before), after);
+    for (const same of [
+      "`codex --full-auto`",
+      "`codex exec -s read-only --full-auto hi`",
+      "`claude --mcp-debug hi`",
+      "`codex exec --full-auto hi` replaces --full-auto",
+      "`codex apply x`",
+      "`codex exec -m o3 'why o3?'`",
+      "```yaml\nmodel: gpt-4.1\n```",
+    ]) assert.equal(fix(same), same);
+    assert.equal(fix("```yaml\nmodel: gpt-4.1\n```", "--strict"), "```yaml\nmodel: gpt-6-luna\n```");
+    writeFileSync(file, "`codex exec --full-auto hi`");
+    assert.equal(JSON.parse(run("--fix", "--json").stdout).fixed.length, 1);
+    assert.equal(run("--fix").status, 0);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
 test("command line: exit codes, JSON, and no terminal escapes from scanned files", () => {
