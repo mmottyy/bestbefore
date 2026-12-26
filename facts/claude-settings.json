@@ -26,6 +26,10 @@
   "voiceEnabled": {
    "removedIn": "2.1.92",
    "use": "voice.enabled"
+  },
+  "disableArtifact": {
+   "removedIn": "2.1.358",
+   "use": "enableArtifact"
   }
  }
 }
