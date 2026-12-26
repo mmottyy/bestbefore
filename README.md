@@ -56,7 +56,7 @@ To keep a line on purpose, put `bestbefore-ignore` in a comment on it or on the 
 
 ## How the facts stay fresh
 
-Every Saturday morning (Japan time) a workflow installs each new release of Codex and Claude Code, asks it what it still accepts, reads the official retirement pages, and opens a pull request with what changed. A person merges it, which prepares a new npm version, and then approves that version on npm.
+Every Saturday morning (Japan time) a workflow installs each new release of Codex and Claude Code, asks it what it still accepts, reads the official retirement pages, and opens a pull request with what changed. A person merges it, which publishes a new npm version.
 
 - The job that runs new releases has no write access. A second job takes only the JSON files, checks them, and opens the pull request.
 - If a page or a help screen changes its format, the update stops or warns. It never deletes facts it could not read.
