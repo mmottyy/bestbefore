@@ -15,7 +15,7 @@ jobs:
           node-version: 22
       - run: npm test
       - run: node scripts/check-facts.mjs
-      - run: node bin/bestbefore.js README.md
+      - run: node bin/bestbefore.js .
   gitleaks:
     runs-on: ubuntu-latest
     env:
