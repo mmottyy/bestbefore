@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { existsSync, statSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { facts, scan } from "../src/check.js";
@@ -16,6 +16,7 @@ const HELP = `bestbefore - find commands, settings and model names in your AI in
   --strict                     also fail on "!" (retires soon, or only partly gone)
   --codex <version>            check against this Codex version (default: ${facts.codex.versions.at(-1)})
   --claude <version>           check against this Claude Code version (default: ${facts.claude.versions.at(-1)})
+  --version                    print the version of bestbefore
   --help
 
 Exit code: 0 nothing found, 1 something has expired, 2 usage error.
@@ -23,7 +24,7 @@ Skip a line with a "bestbefore-ignore" comment on it or on the line above.`;
 
 let options;
 try {
-  options = parseArgs({ allowPositionals: true, options: { fix: { type: "boolean" }, json: { type: "boolean" }, github: { type: "boolean" }, strict: { type: "boolean" }, help: { type: "boolean", short: "h" }, codex: { type: "string" }, claude: { type: "string" } } });
+  options = parseArgs({ allowPositionals: true, options: { fix: { type: "boolean" }, json: { type: "boolean" }, github: { type: "boolean" }, strict: { type: "boolean" }, help: { type: "boolean", short: "h" }, version: { type: "boolean" }, codex: { type: "string" }, claude: { type: "string" } } });
   const { values: v, positionals: p } = options;
   for (const t of ["codex", "claude"]) if (v[t] !== undefined && !/^\d+\.\d+\.\d+$/.test(v[t])) throw new Error(`--${t} needs a version such as ${facts[t].versions.at(-1)}`);
   if (p.length > 1) throw new Error("pass one path");
@@ -34,6 +35,7 @@ try {
 }
 const { values, positionals } = options;
 if (values.help) { console.log(HELP); process.exit(0); }
+if (values.version) { console.log(JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version); process.exit(0); }
 
 const check = () => scan(positionals[0] ?? ".", { codex: values.codex, claude: values.claude });
 let result = check();
