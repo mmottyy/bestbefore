@@ -129,5 +129,9 @@ test("command line: exit codes, JSON, and no terminal escapes from scanned files
     assert.equal(run(dir, "--strict").status, 1);
     assert.equal(run(join(dir, "nope")).status, 2);
     assert.equal(run("--codex", "latest").status, 2);
+    const version = run("--version");
+    assert.equal(version.status, 0);
+    assert.equal(version.stdout, `${JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version}\n`);
+    assert.match(run("--help").stdout, /^  --version /m);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });

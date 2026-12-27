@@ -1,5 +1,10 @@
 # Changelog / 更新履歴
 
+## 0.2.2 - 2026-12-27
+
+- Add `--version`, which prints the version of bestbefore.
+  bestbefore 自身の版を表示する `--version` を追加。
+
 ## 0.2.1 - 2026-12-27
 
 - Add `--fix`, which replaces retired model names and removed options where that is safe.
