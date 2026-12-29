@@ -6,6 +6,7 @@ AIへの指示書にも、賞味期限があります。`bestbefore` は、`AGEN
 
 ```sh
 npx @mmottyy/bestbefore [場所]             # 省略すると今のフォルダ
+npx @mmottyy/bestbefore ~/.codex           # 自分のパソコンの設定を調べる（~/.claude も同じ）
 npx @mmottyy/bestbefore --codex 0.146.0    # 使っている版に合わせて調べる
 npx @mmottyy/bestbefore --strict           # 「!」も失敗として扱う
 npx @mmottyy/bestbefore --fix              # 安全に置き換えられるものを直す

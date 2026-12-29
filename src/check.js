@@ -1,5 +1,5 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { basename, join, relative } from "node:path";
+import { basename, join, relative, resolve } from "node:path";
 import { HISTORY, IGNORE, parseCommands, snippets } from "./extract.js";
 import { settingsIn } from "./settings.js";
 import { compareVersions } from "./version.js";
@@ -41,12 +41,20 @@ const SKIP_FILES = /changelog|release-?notes|history\.md|migration/i;
 const kindOf = (name) => (/\.(md|mdc|mdx)$/i.test(name) ? "markdown" : /\.(sh|bash|zsh|ya?ml)$/i.test(name) ? "shell" : null);
 const isConfig = (path) => /(^|[\\/])(\.codex[\\/].*\.toml|\.claude[\\/].*settings[^\\/]*\.json|settings\.local\.json)$/i.test(path);
 
-export function* files(root) {
+// The part of a path from .codex or .claude on, so that scanning inside one gives the same result as scanning above it.
+// Below their worktrees folder is a checkout of some project, not settings of the tool.
+function toolFolder(root) {
+  const parts = resolve(root).split(/[\\/]/);
+  const at = parts.findLastIndex((p, i) => (p === ".codex" || p === ".claude") && parts[i + 1] !== "worktrees");
+  return at < 0 ? "" : parts.slice(at).join("/");
+}
+
+export function* files(root, place = toolFolder(root)) {
   if (statSync(root).isFile()) { yield root; return; }
   for (const entry of readdirSync(root, { withFileTypes: true })) {
     const path = join(root, entry.name);
-    if (entry.isDirectory()) { if (!SKIP_DIRS.has(entry.name)) yield* files(path); }
-    else if (entry.isFile() && (kindOf(entry.name) || isConfig(path)) && !SKIP_FILES.test(entry.name)) yield path;
+    if (entry.isDirectory()) { if (!SKIP_DIRS.has(entry.name)) yield* files(path, join(place, entry.name)); }
+    else if (entry.isFile() && (kindOf(entry.name) || isConfig(join(place, entry.name))) && !SKIP_FILES.test(entry.name)) yield path;
   }
 }
 
@@ -107,6 +115,7 @@ function judgeOptions({ tool, args }, target) {
 
 export function scan(root, targets = {}, day = today()) {
   const findings = [];
+  const folder = toolFolder(root);
   let count = 0, checked = 0;
   for (const file of files(root)) {
     count += 1;
@@ -122,7 +131,7 @@ export function scan(root, targets = {}, day = today()) {
       }
     }
     const lines = content.split(/\r?\n/);
-    for (const at of settingsIn(content, name)) {
+    for (const at of settingsIn(content, folder ? join(folder, relative(root, file)) : name)) {
       checked += 1;
       if (HISTORY.test(at.text) || IGNORE.test(at.text) || IGNORE.test(lines[at.line - 2] ?? "")) continue;
       const tool = at.kind === "claude-setting" ? "claude" : "codex";

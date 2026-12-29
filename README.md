@@ -38,6 +38,7 @@ Reading `--help` is not enough: it does not list every option. Versions between 
 
 ```sh
 npx @mmottyy/bestbefore [path]             # default: current folder
+npx @mmottyy/bestbefore ~/.codex           # your own settings (also ~/.claude)
 npx @mmottyy/bestbefore --codex 0.146.0    # check against the version you use
 npx @mmottyy/bestbefore --strict           # also fail on "!"
 npx @mmottyy/bestbefore --fix              # replace what is safe to replace

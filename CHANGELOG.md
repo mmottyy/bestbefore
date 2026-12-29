@@ -1,5 +1,10 @@
 # Changelog / 更新履歴
 
+## 0.2.4 - 2026-12-30
+
+- Find expired settings when you scan `~/.codex`, `~/.claude` or a file in them directly.
+  `~/.codex` や `~/.claude`、その中のファイルを直接調べたときも、設定の期限切れを見つける。
+
 ## 0.2.3 - 2026-12-28
 
 - Also check commands run by package name, such as `npx @openai/codex` and `npx @anthropic-ai/claude-code`. Pinned versions are left alone.
