@@ -4,10 +4,6 @@
 
 ## 次にやる
 
-- [ ] `npx` のパッケージ名で書かれたコマンドも調べる
-  - 今は `codex exec --full-auto` は見つけるが、`npx @openai/codex exec --full-auto` と `npx @anthropic-ai/claude-code --mcp-debug` を見逃す。 <!-- bestbefore-ignore -->
-  - できあがり：上の2つと、`npx -y`、`@latest` 付きも期限切れとして見つける。`npm install -g @openai/codex` のような、実行ではない行は今までどおり報告しない。
-  - パッケージ名に `@0.146.0` のような版が付いていたら調べない。その版ではまだ使えるかもしれないため。
 - [ ] `~/.codex` や `~/.claude` を直接調べたときの見逃しを直す
   - 今は、`npx @mmottyy/bestbefore ~/.codex`、そのフォルダの中での実行、`~/.codex/config.toml` だけの指定で、設定の期限切れを何も言わずに見逃す。1つ上のフォルダから調べると見つかる。フォルダ名の `.codex` や `.claude` が、調べる場所からの相対パスに入らないため。
   - できあがり：どの場所から調べても、同じ設定ファイルなら同じ結果になる。`~/.claude/settings.json` も同じ。表示するファイル名は今のまま、調べる場所からの相対パスにする。
@@ -30,6 +26,10 @@
 
 ## 終わった
 
+- [x] `npx` のパッケージ名で書かれたコマンドも調べる
+  - 今は `codex exec --full-auto` は見つけるが、`npx @openai/codex exec --full-auto` と `npx @anthropic-ai/claude-code --mcp-debug` を見逃す。 <!-- bestbefore-ignore -->
+  - できあがり：上の2つと、`npx -y`、`@latest` 付きも期限切れとして見つける。`npm install -g @openai/codex` のような、実行ではない行は今までどおり報告しない。
+  - パッケージ名に `@0.146.0` のような版が付いていたら調べない。その版ではまだ使えるかもしれないため。
 - [x] `--version` で、bestbefore 自身の版を表示する
   - 今は「知らないオプション」として終了コード 2 になる。
   - できあがり：`npx @mmottyy/bestbefore --version` が `package.json` の版だけを1行で出し、終了コード 0 で終わる。`--help` にも載っている。

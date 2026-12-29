@@ -1,5 +1,7 @@
 // Finds `codex ...` / `claude ...` invocations in text. Nothing found here is ever executed.
 const TOOLS = new Set(["codex", "claude"]);
+// Only the newest version: a pinned one may still accept what later versions reject.
+const PACKAGES = new Map([["@openai/codex", "codex"], ["@anthropic-ai/claude-code", "claude"]].flatMap(([name, tool]) => [[name, tool], [`${name}@latest`, tool]]));
 const WRAPPERS = new Set(["sudo", "env", "exec", "time", "nohup", "npx", "command", "then", "do", "else", "if", "while", "!", "$", "%", ">", "&&", "||", "|", ";", "&", "(", "$(", "{"]);
 const OPERATORS = /^(\|\||&&|[|;&()<>`])/;
 
@@ -43,17 +45,26 @@ function atCommandPosition(tokens, i) {
   return true;
 }
 
+// npx @openai/codex, npx -y @openai/codex@latest. Not npm install -g @openai/codex.
+function runByNpx(tokens, i) {
+  let p = i - 1;
+  while (p >= 0 && !tokens[p].quoted && /^(-y|--yes)$/.test(tokens[p].value)) p -= 1;
+  return p >= 0 && !tokens[p].quoted && tokens[p].value === "npx";
+}
+
 export function parseCommands(text) {
   const tokens = tokenize(text);
   const found = [];
   tokens.forEach((token, i) => {
-    if (token.quoted || token.op || !TOOLS.has(token.value) || !atCommandPosition(tokens, i)) return;
+    if (token.quoted || token.op) return;
+    const tool = PACKAGES.get(token.value) ?? token.value;
+    if (!TOOLS.has(tool) || !(PACKAGES.has(token.value) ? runByNpx(tokens, i) : atCommandPosition(tokens, i))) return;
     const args = [];
     for (let j = i + 1; j < tokens.length && !tokens[j].op; j += 1) {
       if (tokens[j].value === "--" && !tokens[j].quoted) break;
       args.push(tokens[j]);
     }
-    found.push({ tool: token.value, args });
+    found.push({ tool, args });
   });
   const rest = tokens.at(-1)?.rest;
   return found.length || !rest ? found : parseCommands(rest);

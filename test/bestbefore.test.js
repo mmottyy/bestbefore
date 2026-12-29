@@ -23,6 +23,10 @@ test("reports options and subcommands the parser rejects", () => {
     [`plan.md')" | codex exec --full-auto`, "--full-auto"],
     ["codex apply abc123", "apply"],
     ["claude -p --mcp-debug hi", "--mcp-debug"],
+    ["npx @openai/codex exec --full-auto", "--full-auto"],
+    ["cat a.md | FOO=1 npx -y @openai/codex@latest exec --full-auto -", "--full-auto"],
+    ["npx @anthropic-ai/claude-code --mcp-debug", "--mcp-debug"],
+    ["npx --yes @anthropic-ai/claude-code@latest --mcp-debug", "--mcp-debug"],
   ]) assert.deepEqual(items(text), [expected], text);
 });
 
@@ -36,6 +40,11 @@ test("stays quiet when it is not certain", () => {
     "ecc install claude --mcp-debug",
     "codex exec hi # --full-auto",
     "codex exec 'codex apply'",
+    "npx @openai/codex@0.146.0 exec --full-auto", // that version still accepts it
+    "npx -y @anthropic-ai/claude-code@2.0.0 --mcp-debug",
+    "npm install -g @openai/codex exec --full-auto",
+    "npx -p @openai/codex mytool exec --full-auto",
+    "npx @openai/codex exec --sandbox workspace-write hi",
   ]) assert.deepEqual(items(text), [], text);
 });
 
@@ -88,6 +97,7 @@ test("--fix changes only what is safe, and leaves the rest of the file alone", (
       ["`codex exec --full-auto a` or `codex exec --full-auto b`", "`codex exec --sandbox workspace-write a` or `codex exec --sandbox workspace-write b`"],
       ["---\nmodel: claude-sonnet-4-5\n---\nclaude-sonnet-4-5 was here", "---\nmodel: claude-sonnet-5-6\n---\nclaude-sonnet-4-5 was here"],
       ["`claude --mcp-debug`", "`claude --debug`"],
+      ["`npx -y @openai/codex exec --full-auto hi`", "`npx -y @openai/codex exec --sandbox workspace-write hi`"],
       ["```yaml\nmodel: o1-preview\n```", "```yaml\nmodel: gpt-6.2-sol\n```"], // its listed replacement has retired too
     ]) assert.equal(fix(before), after);
     for (const same of [

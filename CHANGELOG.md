@@ -1,5 +1,10 @@
 # Changelog / 更新履歴
 
+## 0.2.3 - 2026-12-28
+
+- Also check commands run by package name, such as `npx @openai/codex` and `npx @anthropic-ai/claude-code`. Pinned versions are left alone.
+  `npx @openai/codex` や `npx @anthropic-ai/claude-code` のように、パッケージ名で書かれたコマンドも調べる。版を指定したものは調べない。
+
 ## 0.2.2 - 2026-12-27
 
 - Add `--version`, which prints the version of bestbefore.
