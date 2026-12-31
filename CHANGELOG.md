@@ -1,5 +1,10 @@
 # Changelog / 更新履歴
 
+## 0.2.5 - 2027-01-01
+
+- Skip files and folders that cannot be read, list them on stderr and in `--json` (`unreadable`), and check the rest.
+  読めないファイルやフォルダは飛ばして残りを調べ、その名前を標準エラーと `--json`（`unreadable`）で知らせる。
+
 ## 0.2.4 - 2026-12-30
 
 - Find expired settings when you scan `~/.codex`, `~/.claude` or a file in them directly.

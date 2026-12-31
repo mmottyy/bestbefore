@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -143,6 +143,45 @@ test("--fix changes only what is safe, and leaves the rest of the file alone", (
     assert.equal(JSON.parse(run("--fix", "--json").stdout).fixed.length, 1);
     assert.equal(run("--fix").status, 0);
   } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("skips what cannot be read, says so, and checks the rest", { skip: process.platform === "win32" }, () => {
+  const dir = mkdtempSync(join(tmpdir(), "bb-"));
+  const bin = fileURLToPath(new URL("../bin/bestbefore.js", import.meta.url));
+  const user = process.getuid?.() === 0 ? { uid: 65534, gid: 65534 } : {}; // root can read everything
+  const run = (path, ...args) => spawnSync(process.execPath, [bin, path, ...args], { cwd: tmpdir(), encoding: "utf8", ...user });
+  try {
+    chmodSync(dir, 0o755);
+    mkdirSync(join(dir, "closed"));
+    writeFileSync(join(dir, "a\x1b.md"), "`codex exec --full-auto`\n");
+    writeFileSync(join(dir, "z.md"), "`codex exec hi`\n");
+    chmodSync(join(dir, "a\x1b.md"), 0);
+    chmodSync(join(dir, "closed"), 0);
+    const names = ["a\x1b.md", "closed"];
+    const good = run(dir);
+    assert.equal(good.status, 0);
+    assert.match(good.stdout, /\(1 files, 1 commands/);
+    assert.match(good.stderr, /^2 could not be read and were skipped:\n/);
+    assert.deepEqual(good.stderr.trimEnd().split("\n").slice(1).sort(), ["  a .md", "  closed"]);
+    writeFileSync(join(dir, "z.md"), "`codex exec --full-auto`\n");
+    const json = run(dir, "--json");
+    assert.equal(json.status, 1);
+    assert.deepEqual(JSON.parse(json.stdout).unreadable.sort(), names);
+    assert.deepEqual(JSON.parse(json.stdout).findings.map((f) => f.file), ["z.md"]);
+    assert.match(json.stderr, /^2 could not be read/);
+    for (const name of names) {
+      const only = run(join(dir, name)); // given directly
+      assert.equal(only.status, 0);
+      assert.match(only.stderr, /^1 could not be read and was skipped:\n/);
+    }
+    rmSync(join(dir, "a\x1b.md"));
+    chmodSync(join(dir, "closed"), 0o755);
+    assert.equal(run(dir).stderr, "");
+    assert.deepEqual(JSON.parse(run(dir, "--json").stdout).unreadable, []);
+  } finally {
+    chmodSync(join(dir, "closed"), 0o755);
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("command line: exit codes, JSON, and no terminal escapes from scanned files", () => {

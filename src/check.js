@@ -49,11 +49,14 @@ function toolFolder(root) {
   return at < 0 ? "" : parts.slice(at).join("/");
 }
 
-export function* files(root, place = toolFolder(root)) {
+// Folders that cannot be read are added to `unreadable`, and the rest is still listed.
+export function* files(root, unreadable = [], place = toolFolder(root)) {
   if (statSync(root).isFile()) { yield root; return; }
-  for (const entry of readdirSync(root, { withFileTypes: true })) {
+  let entries;
+  try { entries = readdirSync(root, { withFileTypes: true }); } catch { unreadable.push(root); return; }
+  for (const entry of entries) {
     const path = join(root, entry.name);
-    if (entry.isDirectory()) { if (!SKIP_DIRS.has(entry.name)) yield* files(path, join(place, entry.name)); }
+    if (entry.isDirectory()) { if (!SKIP_DIRS.has(entry.name)) yield* files(path, unreadable, join(place, entry.name)); }
     else if (entry.isFile() && (kindOf(entry.name) || isConfig(join(place, entry.name))) && !SKIP_FILES.test(entry.name)) yield path;
   }
 }
@@ -114,13 +117,15 @@ function judgeOptions({ tool, args }, target) {
 }
 
 export function scan(root, targets = {}, day = today()) {
-  const findings = [];
+  const findings = [], unreadable = [];
   const folder = toolFolder(root);
   let count = 0, checked = 0;
-  for (const file of files(root)) {
+  const nameOf = (path) => relative(root, path) || basename(path);
+  for (const file of files(root, unreadable)) {
+    let content;
+    try { content = readFileSync(file, "utf8"); } catch { unreadable.push(file); continue; }
     count += 1;
-    const content = readFileSync(file, "utf8");
-    const name = relative(root, file) || basename(file);
+    const name = nameOf(file);
     const add = (at, found) => findings.push(...found.map((f) => ({ file: name, line: at.line, text: at.text.trim(), ...f })));
     if (/codex|claude/.test(content) && kindOf(basename(file))) {
       for (const at of snippets(content, kindOf(basename(file)))) {
@@ -138,5 +143,5 @@ export function scan(root, targets = {}, day = today()) {
       add(at, at.kind === "model" ? judgeModel(at.key, day, at.codex) : judgeSetting(at.kind, at.key, targets[tool] ?? facts[tool].versions.at(-1)));
     }
   }
-  return { files: count, checked, findings };
+  return { files: count, checked, findings, unreadable: unreadable.map(nameOf) };
 }

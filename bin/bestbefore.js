@@ -45,9 +45,9 @@ if (values.fix) {
   result.fixed = fixed;
 }
 const expired = result.findings.filter((f) => f.level === "expired").length;
+const clean = (s) => s.replace(/[\x00-\x1f\x7f-\x9f]/g, " "); // scanned files are untrusted
 if (values.json) console.log(JSON.stringify(result, null, 2));
 else {
-  const clean = (s) => s.replace(/[\x00-\x1f\x7f-\x9f]/g, " "); // scanned files are untrusted
   for (const f of result.fixed ?? []) console.log(`fixed ${clean(f.file)}:${f.line}  ${clean(f.fix.from)} -> ${f.fix.to}`);
   if (result.fixed?.length) console.log(`\n${result.fixed.length} fixed. Read the diff before you commit: a newer model can behave, cost and accept parameters differently.\n`);
   for (const f of result.findings) {
@@ -66,4 +66,5 @@ if (values.github && !values.json) {
     console.log(`::${f.level === "expired" ? "error" : "warning"} file=${property(file)},line=${f.line},title=bestbefore::${data(`${f.item}: ${f.why}${f.use ? `. Use: ${f.use}` : ""}`)}`);
   }
 }
+if (result.unreadable.length) console.error(`${result.unreadable.length} could not be read and ${result.unreadable.length === 1 ? "was" : "were"} skipped:\n${result.unreadable.map((name) => `  ${clean(name)}`).join("\n")}`);
 process.exitCode = expired || (values.strict && result.findings.length) ? 1 : 0;
