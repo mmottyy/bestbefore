@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -82,6 +82,35 @@ test("settings: unknown to the current tool, aliases left alone", () => {
   assert.deepEqual(inFile("a.md", "Other tool:\n```toml\n[tools]\nview_image = true\n```"), []);
   assert.deepEqual(inFile(".claude/settings.json", '{\n "taskOutputMaxChars": 1,\n "includeCoAuthoredBy": false\n}'), ["2 expired taskOutputMaxChars", "3 soon includeCoAuthoredBy"]);
   assert.deepEqual(items("codex exec -c tools.view_image=true hi"), ["tools.view_image"]);
+});
+
+test("settings folders: the same result wherever the scan starts", () => {
+  const dir = mkdtempSync(join(tmpdir(), "bb-"));
+  const bin = fileURLToPath(new URL("../bin/bestbefore.js", import.meta.url));
+  const run = (cwd, ...args) => JSON.parse(spawnSync(process.execPath, [bin, "--json", ...args], { cwd, encoding: "utf8" }).stdout).findings.map((f) => `${f.file}:${f.line} ${f.item}`);
+  const put = (path, text) => { mkdirSync(join(dir, path, ".."), { recursive: true }); writeFileSync(join(dir, path), text); };
+  try {
+    for (const [folder, file, text, item] of [
+      [".codex", "config.toml", "[tools]\nview_image = true\n", "tools.view_image"],
+      [".claude", "settings.json", '{\n "taskOutputMaxChars": 1\n}\n', "taskOutputMaxChars"],
+    ]) {
+      put(join(folder, file), text);
+      const inside = [`${file}:2 ${item}`];
+      assert.deepEqual(run(dir), [`${join(folder, file)}:2 ${item}`]);
+      assert.deepEqual(run(dir, join(dir, folder)), inside);
+      assert.deepEqual(run(join(dir, folder)), inside);
+      assert.deepEqual(run(dir, join(folder, file)), inside);
+      assert.deepEqual(run(join(dir, folder), file), inside);
+      put(join(folder, "sub", file), text);
+      assert.deepEqual(run(join(dir, folder, "sub")), inside);
+      rmSync(join(dir, folder), { recursive: true });
+      // a project checked out below the settings folder is still just a project
+      put(join(folder, "worktrees/app/config", file), text);
+      put(join(folder, "worktrees/app/catalog.yaml"), "model: claude-sonnet-4-5\n");
+      assert.deepEqual(run(join(dir, folder, "worktrees/app")), []);
+      rmSync(join(dir, folder), { recursive: true });
+    }
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
 test("--fix changes only what is safe, and leaves the rest of the file alone", () => {
