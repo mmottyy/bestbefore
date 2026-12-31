@@ -45,7 +45,7 @@ npx @mmottyy/bestbefore --fix              # replace what is safe to replace
 npx @mmottyy/bestbefore --json
 ```
 
-Exit code: `0` nothing expired, `1` something has expired, `2` usage error, so it works in CI as is.
+Exit code: `0` nothing expired, `1` something has expired, `2` usage error, so it works in CI as is. Files and folders that cannot be read are skipped and listed on stderr; they do not change the exit code.
 
 To keep a line on purpose, put `bestbefore-ignore` in a comment on it or on the line above. Lines that say "removed" or "deprecated" are skipped.
 
