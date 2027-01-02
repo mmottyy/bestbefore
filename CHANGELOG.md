@@ -1,5 +1,11 @@
 # Changelog / 更新履歴
 
+## 0.2.6 - 2027-01-02
+
+Facts update / 事実データの更新
+
+- Checked again. Nothing has changed. / 確認し直しました。変更はありません。
+
 ## 0.2.5 - 2027-01-01
 
 - Skip files and folders that cannot be read, list them on stderr and in `--json` (`unreadable`), and check the rest.
